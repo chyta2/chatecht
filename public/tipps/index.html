@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp gehackt? Sicherheits-Tipps – ChatEcht</title>
+<meta name="description" content="So schützt du dein Konto, erkennst Betrug im Namen von Freunden und Familie – per SMS, WhatsApp, Signal oder Telegram – und fragst sicher nach.">
+<link rel="canonical" href="https://chatecht.de/tipps/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10233a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ChatEcht">
+<meta property="og:url" content="https://chatecht.de/tipps/">
+<meta property="og:title" content="WhatsApp gehackt? Sicherheits-Tipps">
+<meta property="og:description" content="Eigenes Konto prüfen, Betrug im Namen von Freunden und Familie erkennen, sicher nachfragen – einfach erklärt.">
+<meta property="og:image" content="https://chatecht.de/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- No external fonts, scripts or trackers. -->
+<style>
+  /* Same ink-blue system as the home page. System fonts only. */
+  :root { color-scheme: light dark;
+    --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
+    --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .bar { background: var(--h-bg); color: var(--h-ink); }
+  .bar .in { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bar .home { color: var(--h-ink); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .bar :focus-visible { outline-color: var(--h-teal); }
+  /* one language switch for every page: DE | EN */
+  .lang { display: flex; gap: 2px; border: 1px solid var(--h-line); border-radius: 10px; padding: 2px; }
+  .lang button, .lang a { border: 0; background: none; color: var(--h-mute); padding: 0 16px; min-height: 44px; min-width: 52px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .lang button[aria-pressed="true"] { background: var(--h-ink); color: var(--h-bg); }
+  .lang a:hover, .lang button:hover { color: var(--h-ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+  h2 { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; margin: 1.8em 0 .4em; }
+  section > h2:first-of-type, section > nav + h2 { margin-top: .9em; }
+  h3 { font-size: 1.05rem; margin: 1.6em 0 .2em; }
+  p { max-width: 68ch; }
+  .muted { color: var(--mute); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; max-width: 68ch; }
+  .card p { margin: .3em 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section > nav { display: flex; gap: 4px 18px; flex-wrap: wrap; padding-top: 10px; }
+  section > nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot { border-top: 1px solid var(--line); margin-top: 8px; }
+  .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+  .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
+  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  [data-lang] { display: none; }
+  body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
+  body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; margin: .7em 0 .3em; }
+  .lead { font-size: 1.08rem; color: var(--mute); max-width: 60ch; }
+  section > h2 { font-size: 1.35rem; margin: 1.8em 0 .5em; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; }
+  details > summary { list-style: none; cursor: pointer; font-weight: 700; padding: 14px 52px 14px 18px; min-height: 52px; position: relative; display: flex; align-items: center; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2.5px solid var(--mute); border-bottom: 2.5px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
+  details[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  details > :not(summary) { margin-left: 18px; margin-right: 18px; }
+  details > :last-child { margin-bottom: 16px; }
+  ul { padding-left: 1.2em; margin: .2em 0; }
+  li { margin: .3em 0; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; background: var(--teal); color: var(--on-teal); padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .cardlink { display: block; margin-top: 26px; background: var(--h-bg); color: var(--h-ink); border-radius: 14px; padding: 16px 18px; text-decoration: none; }
+  .cardlink b { display: block; font-family: var(--serif); font-size: 1.2rem; }
+  .cardlink span { color: var(--h-mute); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  details[id] { scroll-margin-top: 16px; }
+  .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+</style>
+
+</head>
+<body class="de">
+<header class="bar"><div class="in">
+  <a class="home" href="/">← ChatEcht</a>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-set="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+    <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+</div></header>
+<main>
+
+  <!-- ===================== DEUTSCH ===================== -->
+  <section data-lang="de">
+    <h1>WhatsApp gehackt? Sicherheits-Tipps</h1>
+    <p class="lead">Schütze dein Konto und erkenne Betrüger, die sich als Freunde oder Familie ausgeben – per SMS oder Messenger.</p>
+
+    <h2>Dein eigenes Konto</h2>
+    <details id="de-own-account" open>
+      <summary>Wie prüfe ich, ob jemand anderes mein WhatsApp nutzt?</summary>
+      <ul>
+        <li>Öffne WhatsApp → <strong>Einstellungen</strong> (iPhone) bzw. <strong>⋮</strong> (Android) → <strong>Verknüpfte Geräte</strong>.</li>
+        <li>Prüfe die aktiven Sitzungen und <strong>melde unbekannte Browser oder Geräte ab</strong>.</li>
+      </ul>
+    </details>
+    <details id="de-warning-signs">
+      <summary>Welche Warnzeichen gibt es bei meinem eigenen Konto?</summary>
+      <ul>
+        <li>Nachrichten oder Status, die du nicht selbst geschickt hast</li>
+        <li>Profil-Änderungen, die du nicht gemacht hast</li>
+        <li>Du wirst plötzlich abgemeldet (jemand hat deine Nummer auf einem anderen Handy registriert)</li>
+        <li>Du bekommst 6-stellige Bestätigungscodes, die du nicht angefordert hast</li>
+      </ul>
+    </details>
+    <details id="de-protect">
+      <summary>Wie schütze ich mein Konto?</summary>
+      <ul>
+        <li>Aktiviere <strong>Einstellungen → Account → Verifizierung in zwei Schritten</strong>.</li>
+        <li><strong>Gib niemals einen 6-stelligen Code weiter</strong> – auch nicht an Freunde oder Familie.</li>
+        <li>Öffne keine „Stimm für mich ab“-Links und verknüpfe kein Gerät auf fremde Bitte.</li>
+        <li>Melde dich an geteilten Computern immer ab.</li>
+      </ul>
+    </details>
+
+    <details id="de-ghost-pairing">
+      <summary>Was ist „Ghost Pairing“?</summary>
+      <p>Eine Masche, vor der das BSI im Januar 2026 gewarnt hat. Betrüger nutzen dabei die echte WhatsApp-Funktion „Verknüpfte Geräte“: Sie bringen dich dazu, ihren Browser als zusätzliches Gerät mit deinem Konto zu verbinden. Danach können sie deine Chats mitlesen und in deinem Namen schreiben – während WhatsApp bei dir ganz normal weiterläuft.</p>
+      <ul>
+        <li>Oft kommt es von einem bekannten Kontakt, dessen Konto schon übernommen ist: „Ich hab ein Foto von dir gefunden!“ plus Link.</li>
+        <li>Die Seite dahinter verlangt deine Telefonnummer und zeigt einen <strong>8-stelligen Code</strong> oder einen QR-Code, den du in WhatsApp eingeben bzw. scannen sollst. Genau damit koppelst du das fremde Gerät.</li>
+        <li><strong>Prüfe regelmäßig Einstellungen → Verknüpfte Geräte</strong> und melde alles ab, was du nicht kennst.</li>
+        <li>Gib nie einen Kopplungs- oder Bestätigungscode ein, den du nicht selbst angefordert hast.</li>
+        <li>Schalte zusätzlich die <strong>Zwei-Schritt-Verifizierung</strong> ein (Einstellungen → Account). Sie schützt vor der Übernahme per SMS-Code; gegen Ghost Pairing hilft vor allem der Blick in die Geräteliste.</li>
+      </ul>
+    </details>
+
+    <h2>Freunde und Familie</h2>
+    <details id="de-hijacked" open>
+      <summary>Woran erkenne ich, dass das Konto übernommen wurde?</summary>
+      <ul>
+        <li>Plötzlich andere Rechtschreibung, anderer Ton oder andere Emojis</li>
+        <li>Dringende Bitten um <strong>Geld, Gutscheinkarten, Überweisungen oder 6-stellige Codes</strong></li>
+        <li>Die Person weicht Anrufen, Sprachnachrichten oder Videoanrufen aus</li>
+        <li>Nachrichten zu ungewöhnlichen Uhrzeiten</li>
+        <li>Hinweis „Deine Sicherheitsnummer mit [Name] hat sich geändert“</li>
+        <li>Plötzlich ein neues Profilbild</li>
+      </ul>
+    </details>
+    <details id="de-new-number">
+      <summary>„Hallo Mama, das ist meine neue Nummer“ – was tun?</summary>
+      <p>Eine häufige Masche per SMS, WhatsApp, Signal oder Telegram: Jemand schreibt von einer unbekannten Nummer, gibt sich als Kind, Enkel oder Freund aus und bittet kurz darauf um Geld.</p>
+      <ul>
+        <li><strong>Speichere die neue Nummer nicht</strong> und antworte nicht auf die Bitte.</li>
+        <li><strong>Ruf die alte, bekannte Nummer an.</strong> Meist ist die echte Person sofort erreichbar.</li>
+        <li>Frag nach eurem <strong>Codewort</strong> oder etwas, das nur die echte Person weiß.</li>
+        <li>Überweise nichts und schicke keine Gutscheinkarten, solange du nicht mit der Person selbst gesprochen hast.</li>
+      </ul>
+    </details>
+    <details id="de-verify">
+      <summary>Wie prüfe ich sicher, ob es wirklich die Person ist?</summary>
+      <ul>
+        <li><strong>Ruf ganz normal an</strong> – unter der Nummer, die du schon kennst, nicht über den Messenger und nicht unter der Nummer aus der Nachricht.</li>
+        <li>Frag über einen <strong>anderen Weg</strong> nach, den du selbst wählst – nicht als Antwort auf die verdächtige Nachricht.</li>
+        <li>Stell eine <strong>persönliche Frage</strong>, die nur die echte Person kennt und die nie im Chat stand.</li>
+        <li>Bitte um eine <strong>kurze Sprachnachricht</strong> oder einen Videoanruf.</li>
+        <li>Tipp: Vereinbart mit Freunden und Familie ein <strong>Codewort</strong> – persönlich, nie per Nachricht.</li>
+      </ul>
+    </details>
+
+    <p>Fragen zu ChatEcht selbst? <a class="more" href="/faq/">Zur FAQ</a></p>
+    <a class="cardlink" href="/karte/"><b>Familienkarte zum Ausdrucken</b><span>Fünf Regeln für Eltern und Großeltern, mit Platz für euer Codewort.</span></a>
+    <a class="cta" href="../">Jetzt einen Chat prüfen</a>
+    <p class="muted" style="margin-top:18px">Geht es um Geld oder Codes: Ruf die Person immer unter ihrer bekannten Nummer an.</p>
+  </section>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <section data-lang="en">
+    <h1>WhatsApp hacked? Safety tips</h1>
+    <p class="lead">Protect your account and spot scammers posing as friends or family – by SMS or messenger.</p>
+
+    <h2>Your own account</h2>
+    <details id="en-own-account" open>
+      <summary>How do I check if someone else is using my WhatsApp?</summary>
+      <ul>
+        <li>Open WhatsApp → <strong>Settings</strong> (iPhone) or <strong>⋮</strong> (Android) → <strong>Linked devices</strong>.</li>
+        <li>Review the active sessions and <strong>log out of any browser or device you don't recognize</strong>.</li>
+      </ul>
+    </details>
+    <details id="en-warning-signs">
+      <summary>What are the warning signs on my own account?</summary>
+      <ul>
+        <li>Messages or statuses you didn't send</li>
+        <li>Profile changes you didn't make</li>
+        <li>You're suddenly logged out (someone registered your number on another phone)</li>
+        <li>6-digit verification codes you didn't request</li>
+      </ul>
+    </details>
+    <details id="en-protect">
+      <summary>How do I protect my account?</summary>
+      <ul>
+        <li>Turn on <strong>Settings → Account → Two-step verification</strong>.</li>
+        <li><strong>Never share a 6-digit code</strong> – not even with friends or family.</li>
+        <li>Don't open "vote for me" links and never link a device because someone asked you to.</li>
+        <li>Always log out on shared computers.</li>
+      </ul>
+    </details>
+
+    <details id="en-ghost-pairing">
+      <summary>What is "ghost pairing"?</summary>
+      <p>A scam Germany's federal cyber-security agency (BSI) warned about in January 2026. Scammers abuse WhatsApp's real "Linked devices" feature: they get you to connect their browser to your account as an extra device. From then on they can read your chats and write as you, while WhatsApp keeps working normally on your phone.</p>
+      <ul>
+        <li>It often comes from a contact you know whose account is already taken over: "I just found your photo!" plus a link.</li>
+        <li>The page behind it asks for your phone number and shows an <strong>8-digit code</strong> or a QR code to enter or scan in WhatsApp. That is exactly what links the stranger's device.</li>
+        <li><strong>Check Settings → Linked devices regularly</strong> and log out anything you don't recognise.</li>
+        <li>Never enter a pairing or verification code you didn't request yourself.</li>
+        <li>Also turn on <strong>two-step verification</strong> (Settings → Account). It protects against takeover via SMS code; against ghost pairing, checking the device list is what helps most.</li>
+      </ul>
+    </details>
+
+    <h2>Friends and family</h2>
+    <details id="en-hijacked" open>
+      <summary>How can I tell the account was hijacked?</summary>
+      <ul>
+        <li>Sudden changes in spelling, tone or emoji habits</li>
+        <li>Urgent requests for <strong>money, gift cards, bank transfers or 6-digit codes</strong></li>
+        <li>They avoid phone calls, voice notes or video calls</li>
+        <li>Messages at unusual hours</li>
+        <li>A "Your security code with [Name] changed" notice</li>
+        <li>A sudden new profile photo</li>
+      </ul>
+    </details>
+    <details id="en-new-number">
+      <summary>"Hi Mum, this is my new number" – what to do?</summary>
+      <p>A common scam by SMS, WhatsApp, Signal or Telegram: someone writes from an unknown number, claims to be your child, grandchild or friend, and soon asks for money.</p>
+      <ul>
+        <li><strong>Don't save the new number</strong> and don't act on the request.</li>
+        <li><strong>Call the old number you already know.</strong> The real person can usually be reached right away.</li>
+        <li>Ask for your <strong>code word</strong> or something only the real person knows.</li>
+        <li>Don't transfer money or send gift cards until you have spoken to the person themselves.</li>
+      </ul>
+    </details>
+    <details id="en-verify">
+      <summary>How do I safely check it's really them?</summary>
+      <ul>
+        <li><strong>Call them normally</strong> – on the number you already know, not via the messenger and not on the number from the message.</li>
+        <li>Ask through <strong>another channel</strong> you choose yourself – not by replying to the suspicious message.</li>
+        <li>Ask a <strong>personal question</strong> only the real person knows and that was never in the chat.</li>
+        <li>Ask for a <strong>short voice note</strong> or a video call.</li>
+        <li>Tip: agree on a <strong>code word</strong> with friends and family – in person, never by message.</li>
+      </ul>
+    </details>
+
+    <p>Questions about ChatEcht itself? <a class="more" href="/faq/#en">See the FAQ</a></p>
+    <a class="cardlink" href="/karte/#en"><b>Printable family card</b><span>Five rules for parents and grandparents, with space for your code word.</span></a>
+    <a class="cta" href="../">Check a chat now</a>
+    <p class="muted" style="margin-top:18px">If money or codes are involved: always call the person on the number you already know.</p>
+  </section>
+
+</main>
+<footer class="foot"><div class="in">
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheits-Tipps</a><a href="/faq/">FAQ</a><a href="/karte/">Familienkarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Family card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
+</div></footer>
+<script>
+  const buttons = document.querySelectorAll('.lang button');
+  function setLang(lang) {
+    document.body.className = lang;
+    document.documentElement.lang = lang;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
+    try { localStorage.setItem('cg-lang', lang); } catch {}
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  let saved = null; try { saved = localStorage.getItem('cg-lang'); } catch {}
+  const hl = location.hash === '#en' ? 'en' : location.hash === '#de' ? 'de' : null;
+  setLang(hl || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'));
+  // Deep links from the checker, e.g. /tipps/#en-ghost-pairing: switch language, open that answer, scroll to it.
+  function openHash() {
+    const id = decodeURIComponent(location.hash.slice(1)), m = /^(de|en)-/.exec(id), d = id && document.getElementById(id);
+    if (!m || !d || d.tagName !== 'DETAILS') return;
+    setLang(m[1]); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true });
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+</script>
+</body>
+</html>

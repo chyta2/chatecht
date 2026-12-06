@@ -1,0 +1,21 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.pem
+*.key
+*.p12
+*.zip
+*.tgz
+scratch/
+private/
+chat-exports/
+
+# Generated benchmark report
+/tests/RESULTS.md

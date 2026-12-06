@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatEcht – Ist das wirklich dein Kontakt? | WhatsApp-Betrug erkennen</title>
+<meta name="description" content="Kommt die Nachricht wirklich von Freunden oder Familie – per SMS, WhatsApp, Signal oder Telegram? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<link rel="canonical" href="https://chatecht.de/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10233a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChatEcht">
+<meta property="og:url" content="https://chatecht.de/">
+<meta property="og:title" content="ChatEcht – Ist das wirklich dein Kontakt?">
+<meta property="og:description" content="Kommt die Nachricht wirklich von Freunden oder Familie? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<meta property="og:image" content="https://chatecht.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatEcht – Ist das wirklich dein Kontakt? Schreibstil und Betrugsmaschen prüfen, kostenlos im Browser.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatEcht – Ist das wirklich dein Kontakt?">
+<meta name="twitter:description" content="Kommt die Nachricht wirklich von deinem Kontakt? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<meta name="twitter:image" content="https://chatecht.de/og-image.png">
+<!-- No external fonts or CDNs: nothing is loaded from third parties (GDPR). -->
+<style>
+/* IDEA: everyone writes with a fingerprint. The hero draws one from real chat data;
+   scam messages warp it and break it apart. Ink-blue hero, cool paper below.
+   Type: a bookish serif (Charter / New York, preinstalled) for headlines, system sans for text. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#f4f7fa,#0c1520);--card:light-dark(#ffffff,#132131);--ink:light-dark(#10233a,#e9f0f6);
+  --mute:light-dark(#4b5d6e,#a3b4c4);--line:light-dark(#d8e1ea,#24384c);--sub:light-dark(#e9eff5,#182a3c);
+  --teal:light-dark(#0b6b74,#5fd0c8);--on-teal:light-dark(#ffffff,#05201f);
+  --red:light-dark(#b0123f,#ff6b8a);--claret:var(--red);--amber:light-dark(#9a5000,#ffb35c);--hot:light-dark(#d6123f,#ff4d6d);
+  /* hero is always ink */
+  --h-bg:#10233a;--h-ink:#eef4f8;--h-mute:#aebfcf;--h-line:#2b4560;--h-teal:#6fd6cf;--h-red:#ff5c7c;--h-amber:#ffb35c;
+  --serif:Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style","Sitka Text",Cambria,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;cursor:pointer}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;padding:0 20px;font-weight:700;text-decoration:none;min-height:48px;border-radius:10px}
+.btn.primary{background:var(--teal);color:var(--on-teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- hero (always ink) ---------- */
+.hero{background:var(--h-bg);color:var(--h-ink);padding-bottom:clamp(28px,5vw,56px)}
+.hero :focus-visible{outline-color:var(--h-teal)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:19px;color:var(--h-ink);text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.lang{display:flex;gap:2px;border:1px solid var(--h-line);border-radius:10px;padding:2px}
+.lang button{border:0;background:none;color:var(--h-mute);padding:0 16px;min-width:52px;min-height:44px;border-radius:8px;font-weight:700}
+.lang button:hover{color:var(--h-ink)}
+.lang button[aria-pressed=true]{background:var(--h-ink);color:var(--h-bg)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;padding-top:clamp(8px,4vw,40px)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6.4vw,72px);line-height:1.02;letter-spacing:-.02em}
+.hero .lede{color:var(--h-mute);font-size:clamp(17px,1.9vw,20px);line-height:1.5;max-width:44ch;margin-top:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--h-ink);font-size:15px}
+.badges li{display:flex;align-items:center;gap:8px}
+.badges svg{width:18px;height:18px;color:var(--h-teal);flex:none}
+
+/* fingerprint */
+.fpbox{display:grid;justify-items:center;gap:14px}
+.fp{width:min(100%,400px);height:auto;overflow:visible}
+@media(max-width:860px){.fpbox .fp{width:min(86%,330px)}}
+.fp path{fill:none;stroke-linecap:round}
+.fp .base path{stroke:var(--h-teal);stroke-width:2.1;opacity:.9}
+.fp .live path{stroke:var(--h-red);stroke-width:1.8}
+.fp.draw .base path{stroke-dasharray:100;stroke-dashoffset:100;animation:ink 1.6s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.readout{display:flex;align-items:baseline;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center}
+.readout .num{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.readout .lv{font-weight:700;font-size:17px;max-width:24ch;text-align:left}
+.seg{display:flex;gap:2px;border:1px solid var(--h-line);border-radius:10px;padding:2px}
+.seg button{border:0;background:none;color:var(--h-mute);padding:0 16px;border-radius:8px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--h-ink);color:var(--h-bg)}
+.fpfoot{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.linkish{background:none;border:0;color:var(--h-teal);text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 6px}
+.cap{color:var(--h-mute);font-size:14px;text-align:center;max-width:36ch}
+
+/* live message check */
+.try{margin-top:26px;display:grid;gap:10px}
+.try h2{font-size:19px;font-weight:700}
+.try .help{color:var(--h-mute);max-width:46ch;font-size:15px}
+.whole{color:var(--h-teal);font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-self:start;text-underline-offset:3px}
+.qcard{border:1px solid var(--h-line);background:#14304b;border-radius:12px;padding:16px;display:grid;gap:12px}
+.qcard[hidden]{display:none}
+.qhead{font-size:14px;font-weight:700;color:var(--h-mute)}
+.qtop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.qfp{width:72px;height:auto}
+.qnum{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1}
+.qlv{font-weight:700;margin-top:4px}
+.qsingle{font-size:14px;color:var(--h-mute);border-top:1px solid var(--h-line);padding-top:10px}
+.qsingle b{color:var(--h-ink)}
+.excard{border:1px solid var(--h-line);border-radius:16px;padding:18px 16px 16px;background:rgba(255,255,255,.02)}
+.exlabel{justify-self:start;font-size:14px;font-weight:700;color:var(--h-ink);background:#1d3a57;border-radius:999px;padding:5px 12px}
+.conf{display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--h-line)}
+.conf .ch{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.conf .meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.conf .meter i{height:6px;border-radius:99px;background:var(--h-line)}
+.conf .meter i.on{background:var(--h-teal)}
+.conf p{font-size:14px;color:var(--h-mute)}
+.hl{position:relative;border:1px solid var(--h-line);border-radius:12px;background:#0b1a2c}
+.hl:focus-within{border-color:var(--h-teal)}
+.hl-back,.hl textarea{font:17px/1.55 var(--sans);padding:14px 16px;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal}
+.hl-back{position:absolute;inset:0;color:transparent;overflow:hidden;pointer-events:none;border-radius:12px}
+.hl-back mark{color:transparent;border-radius:4px;padding:0}
+.hl-back mark.hi{background:rgba(255,92,124,.42);box-shadow:0 2px 0 var(--h-red)}
+.hl-back mark.mid{background:rgba(255,179,92,.34);box-shadow:0 2px 0 var(--h-amber)}
+.hl textarea{position:relative;display:block;width:100%;min-height:132px;resize:vertical;background:transparent;color:var(--h-ink);caret-color:var(--h-teal);outline:none}
+.hl textarea::placeholder{color:#8ea3b6}
+.qres{margin-top:12px;display:grid;gap:8px}
+.qres .lvq{font-weight:700}
+.tag{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;color:var(--h-mute)}
+.tag i{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.tag b{color:var(--h-ink);font-weight:700}
+
+/* ---------- below the hero ---------- */
+.section{padding-block:clamp(52px,8vw,96px) 0}
+.section h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.section .lede2{color:var(--mute);font-size:18px;max-width:52ch;margin-top:12px}
+.tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.drop{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;padding:26px 24px;transition:border-color .2s,background .2s,outline-color .2s;outline:2px dashed transparent;outline-offset:4px}
+.drop.over{outline-color:var(--teal);background:var(--sub)}
+.drop h3{font-size:20px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;color:var(--ink);font-size:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:700;font-family:var(--serif)}
+.drop .btn{justify-self:start}
+.what{display:grid;gap:24px;padding-top:6px}
+.what h3{font-size:17px;color:var(--mute);font-weight:600}
+.what dl{margin:0;display:grid;gap:18px}
+.what dt{font-weight:700;display:flex;gap:10px;align-items:center}
+.what dt i{width:10px;height:10px;border-radius:50%}
+.what dd{margin:4px 0 0 20px;color:var(--mute);font-size:16px}
+.err{color:var(--red);font-weight:600;margin-top:14px}
+.err:empty{display:none}
+
+/* contact picker */
+.pick{margin-top:24px;display:none}
+.pick.on{display:block}
+.pick h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.chip .me{font-size:12px;opacity:.8;margin-left:4px;font-weight:500}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+.hint button{min-height:44px;border:0;background:none;color:var(--teal);text-decoration:underline;padding:0 6px;font-weight:600}
+
+/* report */
+.report{display:none;margin:28px 0 64px;gap:18px}
+.report.on{display:grid}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3{font-size:18px;margin-bottom:12px}
+.verdict{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;background:var(--h-bg);color:var(--h-ink);border:0}
+@media(max-width:620px){.verdict{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.verdict .fp{width:100%;max-width:220px}
+.score{font-family:var(--serif);font-weight:700;font-size:clamp(48px,7vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.level{font-size:clamp(20px,2.6vw,26px);margin-top:8px}
+.levelD{color:var(--h-mute);margin-top:6px}
+.vmeta{color:var(--h-mute);font-size:14px;margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sig{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.sig:first-child{border-top:0;padding-top:0}
+.sig .row1{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:12px;align-items:center}
+.sig b{display:flex;gap:8px;align-items:center}
+.sig b i{width:9px;height:9px;border-radius:50%;flex:none}
+.sig p{color:var(--mute);font-size:15px;padding-left:17px}
+.bar{height:6px;border-radius:99px;background:var(--sub);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ok{color:var(--teal);font-weight:600}
+.action{display:grid;gap:10px;border-left:4px solid var(--teal)}
+.action h3{margin:0}
+.verify{display:none;gap:12px}
+.verify.on{display:grid}
+.verify h3{margin:0}
+.verify ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:10px;background:var(--teal);color:var(--on-teal);font-weight:700;text-decoration:none;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 160px;min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.row button{border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:700}
+.linkbtn{min-height:44px;border:0;background:none;color:var(--teal);text-decoration:underline;padding:0;justify-self:start;font-weight:600}
+.why{display:grid;gap:10px}
+details.ev{padding:0}
+details.ev>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 22px;min-height:60px}
+details.ev>summary::-webkit-details-marker{display:none}
+details.ev>summary b{font-size:17px;display:block}
+details.ev>summary span span{display:block;font-size:14px;color:var(--mute)}
+details.ev>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.ev[open]>summary::after{transform:rotate(-135deg)}
+details.ev .body{padding:0 22px 22px;display:grid;gap:10px}
+details.ev .body h4{font-size:17px;margin-top:14px}
+details.ev .body h4:first-child{margin-top:0}
+details.ev .body h4+.small{margin-top:-6px}
+.strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+.strip span{height:34px;border-radius:4px}
+.strip span.r{box-shadow:inset 0 0 0 2.5px var(--hot);background-image:linear-gradient(color-mix(in srgb,var(--hot) 30%,transparent),color-mix(in srgb,var(--hot) 30%,transparent))}
+.axis{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--mute);margin-top:6px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:right;color:var(--mute);font-weight:600;font-size:13px}
+th:first-child{text-align:left}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.chg{color:var(--amber);font-weight:800}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+.proof{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:12px}
+.proof h3{font-size:17px;color:var(--ink);font-weight:700}
+.proof ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.proof li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;color:var(--mute);font-size:15px}
+.proof li svg{width:20px;height:20px;margin-top:2px}
+.proof li.on svg{color:var(--teal)}.proof li.off svg{color:var(--mute)}
+.proof b{color:var(--ink);font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acts button{border:1px solid var(--line);background:var(--paper);padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.acts svg{width:18px;height:18px;color:var(--teal)}
+.qnext{border-top:1px solid var(--h-line);padding-top:10px;display:grid;gap:2px;font-size:15px;color:var(--h-ink)}
+.qnext a{color:var(--h-teal);font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-self:start;text-underline-offset:3px}
+.next{display:grid}
+.next a{color:var(--teal);font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-self:start;text-underline-offset:3px}
+.sample{justify-self:start;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;min-height:44px;padding:0 16px;border-radius:10px}
+.sample:hover{border-color:var(--teal)}
+.qacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qacts button{border:1px solid var(--h-line);background:transparent;color:var(--h-ink);padding:0 14px;font-weight:600}
+.toast{color:var(--teal);font-weight:600;font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:24px 48px;font-size:15px;color:var(--mute);margin-top:56px;display:grid;gap:8px}
+footer nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+footer a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+footer p{max-width:70ch}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="./" aria-label="ChatEcht">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6fd6cf"/><path d="M14 18a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H28l-9 8v-8a6 6 0 0 1-5-6z" fill="#10233a"/><path d="M23 27l6 6 12-12" fill="none" stroke="#6fd6cf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="brand">ChatEcht</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="stage">
+      <div class="lead">
+        <h1 data-t="heroTitle">Everyone writes with a fingerprint.</h1>
+        <p class="lede" data-t="lede">Scammers can copy a name and photo – not how your friends and family write.</p>
+        <section class="try" aria-labelledby="tryTitle">
+          <h2 id="tryTitle" data-t="tryTitle">Check a suspicious message</h2>
+          <p class="help" data-t="tryHelp">Paste a suspicious message from SMS, WhatsApp, Signal or Telegram.</p>
+          <div class="hl">
+            <div class="hl-back" id="qBack" aria-hidden="true"></div>
+            <textarea id="qText" aria-labelledby="tryTitle" spellcheck="false"></textarea>
+          </div>
+          <div class="qcard" id="qCard" hidden>
+            <p class="qhead" data-t="qYour">Your result</p>
+            <div class="qtop">
+              <svg class="fp qfp" id="fpQuick" viewBox="0 0 200 220" aria-hidden="true"><g class="base"></g><g class="live"></g></svg>
+              <div><div class="qnum" id="qNum"></div><div class="qlv" id="qLv"></div></div>
+            </div>
+            <div class="qres" id="qRes" aria-live="polite"></div>
+            <div class="qnext" id="qNext"></div>
+            <p class="qsingle"><b data-t="qSingleT">Single message only.</b> <span data-t="qSingle">Checks phrases, not writing style – for that, export the WhatsApp chat.</span></p>
+          </div>
+          <a class="whole" href="#check" data-t="toWhole">Or compare a whole WhatsApp chat</a>
+        </section>
+        <ul class="badges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="b1">100% in your browser</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 21h16"/><path d="M3 3l18 18"/></svg><span data-t="b2">Nothing uploaded</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="b3">No account, no tracking</span></li>
+        </ul>
+      </div>
+
+      <div class="excard fpbox" aria-labelledby="exLabel">
+        <p class="exlabel" id="exLabel" data-t="exLabel">Interactive example: sample chat</p>
+        <svg class="fp draw" id="fpHero" viewBox="0 0 200 220" role="img" aria-labelledby="fpCap"><g class="base"></g><g class="live"></g></svg>
+        <div class="readout"><span class="num" id="pvScore">86%</span><span class="lv" id="pvLevel"></span></div>
+        <div class="fpfoot">
+          <div class="seg" role="group" aria-label="Example">
+            <button type="button" id="pvOk" aria-pressed="false" data-t="pvOk">Normal</button>
+            <button type="button" id="pvBad" aria-pressed="true" data-t="pvBad">Taken over</button>
+          </div>
+          <button type="button" class="linkish" id="pvOpen" data-t="pvOpen">See the full report</button>
+        </div>
+        <p class="cap" id="fpCap" data-t="fpCap">Lukas's writing fingerprint, built from 60 days of chat.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="wrap section" id="check" aria-labelledby="checkTitle">
+  <h2 id="checkTitle" data-t="checkTitle">Compare a whole WhatsApp chat</h2>
+  <p class="lede2" data-t="checkLede">Needs a WhatsApp chat export (without media).</p>
+  <div class="tool">
+    <label class="drop" id="drop">
+      <h3 data-t="dropTitle">Choose an exported chat</h3>
+      <ol class="steps">
+        <li data-t="st1">In WhatsApp, open the chat and tap the name.</li>
+        <li data-t="st2">Tap “Export Chat”, then “Without Media”.</li>
+        <li data-t="st3">Save the file and choose it here (.zip or .txt).</li>
+      </ol>
+      <span class="btn primary" role="button" tabindex="0" id="pick"><span data-t="choose">Choose file</span></span>
+      <span class="small" data-t="dropSmall">Or drag the file here.</span>
+      <button type="button" class="sample" id="trySample" data-t="trySample">No export at hand? Try a sample chat</button>
+      <input type="file" id="file" accept=".zip,.txt,text/plain,application/zip" hidden>
+    </label>
+    <div class="what">
+      <h3 data-t="whatTitle">What gets compared</h3>
+      <dl>
+        <div><dt><i style="background:var(--teal)"></i><span data-t="w1t">Writing style</span></dt><dd data-t="w1d">Message length, emoji, capital letters, punctuation, first words.</dd></div>
+        <div><dt><i style="background:var(--amber)"></i><span data-t="w2t">Time of day</span></dt><dd data-t="w2d">Does this person usually write at this hour?</dd></div>
+        <div><dt><i style="background:var(--red)"></i><span data-t="w3t">Scam phrases</span></dt><dd data-t="w3d">Money, IBANs, gift cards, codes, pressure, vote links.</dd></div>
+      </dl>
+      <div class="proof" aria-live="polite">
+        <h3 data-t="proofTitle">Proof, not promises</h3>
+        <ul>
+          <li class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span id="pfReq"></span></li>
+          <li id="pfLock" class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span></span></li>
+          <li id="pfOff" class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span></span></li>
+        </ul>
+        <p class="small" data-t="pfTip">Try it yourself: switch on airplane mode, then check a chat.</p>
+        <div class="acts"><button type="button" id="wipeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span data-t="wipe">Delete my data on this device</span></button></div>
+        <p class="toast" id="wipeToast" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+
+  <div class="pick" id="pickBox" aria-live="polite">
+    <h3 id="pickTitle"></h3>
+    <div class="chips" id="chips"></div>
+    <p class="hint" id="meHint"></p>
+  </div>
+
+  <div class="report" id="report" aria-live="polite" tabindex="-1">
+    <div class="panel verdict" id="verdictCard">
+      <svg class="fp" id="fpReport" viewBox="0 0 200 220" aria-hidden="true"><g class="base"></g><g class="live"></g></svg>
+      <div>
+        <div class="score" id="score"></div>
+        <h3 class="level" id="level"></h3>
+        <p class="levelD" id="levelD"></p>
+        <p class="vmeta" id="sub"></p>
+        <div class="conf" id="conf"></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="panel action"><h3 data-t="todo">What to do</h3><p id="advice"></p>
+        <div class="next" id="next" hidden></div>
+        <div class="acts">
+          <button type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M17 8h5M19.5 5.5v5"/></svg><span data-t="share">Ask someone you trust</span></button>
+          <button type="button" id="speakBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="speakLbl" data-t="speak">Read aloud</span></button>
+        </div>
+        <p class="toast" id="shareToast" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3 data-t="breakdown">What stood out</h3>
+        <div id="signals"></div>
+      </div>
+    </div>
+
+    <div class="panel verify" id="verify"></div>
+
+    <div class="panel why">
+      <h3 style="margin:0" data-t="whyTitle">In plain words</h3>
+      <p id="summary"></p>
+      <p class="small" id="calm"></p>
+    </div>
+
+    <details class="panel ev" id="evMore">
+      <summary><span><b data-t="moreT">Details for the curious</b><span data-t="moreSub">Time of day and writing style, before and now</span></span></summary>
+      <div class="body">
+        <h4 data-t="tod">Time of day</h4>
+        <p class="small" data-t="todSub">When this person usually writes, and when the new messages came</p>
+        <div class="strip" id="strip"></div>
+        <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i><span data-t="usual">Usual activity</span></span><span><i style="box-shadow:inset 0 0 0 2.5px var(--hot);background:color-mix(in srgb,var(--hot) 30%,transparent)"></i><span data-t="recent">Recent messages</span></span></div>
+        <h4 data-t="style">Writing style</h4>
+        <p class="small" data-t="styleSub">Before and now, side by side</p>
+        <table><thead><tr><th></th><th data-t="before">Before</th><th data-t="now">Now</th></tr></thead><tbody id="cmp"></tbody></table>
+        <p class="note" data-t="proto">The browser version compares writing style, times of day and typical scam phrases.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer class="wrap">
+  <nav>
+    <a href="tipps/" data-t="fTips">Safety tips</a>
+    <a href="faq/" data-t="fFaq">FAQ</a>
+    <a href="karte/" data-t="fCard">Family card</a>
+    <a href="impressum/" data-t="fImp">Impressum</a>
+    <a href="datenschutz/" data-t="fPriv">Datenschutz</a>
+    <a href="datenschutz/#de-support" data-t="fSup">Support</a>
+  </nav>
+  <p data-t="fNote">ChatEcht gives probabilities, not certainty. If someone asks for money, call them on the number you already know.</p>
+</footer>
+
+<script src="vendor/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"></script>
+<script src="engine.js" integrity="sha384-GsgdUjacUhpwHkjnDLn8y6783m8kFOx2QZ4PuyaP4vmbIquJF09rFmAN5Ikp4RMy"></script>
+<script>
+{
+// Engine lives in /engine.js (frozen, SRI-checked). UI code below uses it through these names.
+const { T, store, t, esc, IOS, AND, MEDIA, MEDIA_IOS, DELETED, EDITED, strip, header, parse, makeMsg, titleFrom, sample, seg, graphemes, isEmoji, top, FW, profile, CATS, f1, SPLIT, TRAVEL, scamScore, assess, quickCheck } = ChatEcht;
+let lang = ChatEcht.lang;
+// UI copy (Phase 1b): overrides on top of the frozen engine strings. Privacy is said once, in the badges and the proof panel.
+Object.assign(T.en,{lede:"Someone who takes over a WhatsApp account can copy the name and the photo, but not the way your friends and family write. ChatEcht compares both, right in your browser.",tryHelp:"Paste a message from friends or family that feels off – from SMS, WhatsApp, Signal or Telegram. Suspicious phrases light up while you type.",qSingle:"This checks known takeover phrases. To compare against this person's own writing fingerprint, export the whole WhatsApp chat.",toWhole:"Or compare a whole WhatsApp chat",vCodeTip:"Tip: agree on a family code word in person. Never send it in a message.",advice:n=>`Before sending money or codes, hear their voice: call ${n} on the number you already know, not in the chat.`,checkLede:"For the real fingerprint, ChatEcht needs a WhatsApp chat export. One export without media is enough.",dropSmall:"Or drag the file here.",fCard:"Family card"});
+Object.assign(T.en,{moreT:"Details for the curious",moreSub:"Time of day and writing style, before and now",trySample:"No export at hand? Try a sample chat",nextT:"Next step",fTips:"Safety tips",fFaq:"FAQ",
+  nxPair:"Don't scan a QR code or type a pairing code. In your own WhatsApp, open Settings → Linked devices and log out any device you don't know.",nxPairL:"What is ghost pairing?",
+  nxCode:"Never pass on a code you received by SMS. It can hand over your account. Ask the person in a call on the number you know.",
+  nxVote:"Don't open the voting link or enter a code there. Ask the person in a call on the number you know first.",
+  nxMoney:"Don't pay yet. Call the person on the number you already know, not the number in the message.",
+  nxPress:"Take your time. Call the number you know, or ask something only the real person would know.",
+  nxCheckL:"How to check safely",
+  nxNone:"No known takeover phrase found. One message is not enough to be sure.",nxNoneL:"Compare the whole chat"});
+Object.assign(T.de,{moreT:"Details zum Nachprüfen",moreSub:"Uhrzeit und Schreibstil, vorher und jetzt",trySample:"Kein Export zur Hand? Beispiel-Chat ausprobieren",nextT:"Nächster Schritt",fTips:"Sicherheits-Tipps",fFaq:"FAQ",
+  nxPair:"Scanne keinen QR-Code und tippe keinen Kopplungscode ein. Öffne in deinem eigenen WhatsApp Einstellungen → Verknüpfte Geräte und melde unbekannte Geräte ab.",nxPairL:"Was ist „Ghost Pairing“?",
+  nxCode:"Gib nie einen Code weiter, den du per SMS bekommen hast. Damit kann dein Konto übernommen werden. Frag die Person in einem Anruf unter der bekannten Nummer.",
+  nxVote:"Öffne den Abstimm-Link nicht und gib dort keinen Code ein. Frag die Person zuerst in einem Anruf unter der bekannten Nummer.",
+  nxMoney:"Noch nichts bezahlen. Ruf die Person unter der Nummer an, die du schon kennst, nicht unter der Nummer aus der Nachricht.",
+  nxPress:"Lass dir Zeit. Ruf die bekannte Nummer an oder frag etwas, das nur die echte Person weiß.",
+  nxCheckL:"So prüfst du sicher",
+  nxNone:"Keine bekannte Übernahme-Masche gefunden. Eine einzelne Nachricht reicht nicht, um sicher zu sein.",nxNoneL:"Ganzen Chat vergleichen"});
+// Next step chosen from which scam categories fired (category found by its title; engine output is unchanged).
+function nextStep(sig, single){
+  const names = t("cat").map(c=>c[0]), has = new Set(sig.map(s=>names.indexOf(s.title)).filter(i=>i>=0));
+  const faq = id => `tipps/#${lang}-${id}`;
+  if(has.has(7)) return {txt:t("nxPair"), href:faq("ghost-pairing"), link:t("nxPairL")};
+  if(has.has(3)) return {txt:t("nxCode"), href:faq("verify"), link:t("nxCheckL")};
+  if(has.has(6)) return {txt:t("nxVote"), href:faq("verify"), link:t("nxCheckL")};
+  if(has.has(0)||has.has(1)||has.has(2)) return {txt:t("nxMoney"), href:faq("verify"), link:t("nxCheckL")};
+  if(has.has(4)||has.has(5)) return {txt:t("nxPress"), href:faq("verify"), link:t("nxCheckL")};
+  return single ? {txt:t("nxNone"), href:"#check", link:t("nxNoneL")} : null;
+}
+const nextHTML = n => `<p><b>${esc(t("nextT"))}:</b> ${esc(n.txt)}</p><a href="${n.href}">${esc(n.link)}</a>`;
+Object.assign(T.de,{lede:"Wer ein WhatsApp-Konto übernimmt, kann Name und Foto kopieren – aber nicht, wie deine Freunde und Familie schreiben. ChatEcht vergleicht beides, direkt in deinem Browser.",tryHelp:"Füg eine Nachricht von Freunden oder Familie ein, die dir komisch vorkommt – per SMS, WhatsApp, Signal oder Telegram. Verdächtige Stellen leuchten beim Tippen auf.",qSingle:"Geprüft werden bekannte Übernahme-Formulierungen. Für den Vergleich mit dem persönlichen Schreib-Fingerabdruck dieser Person exportiere den ganzen WhatsApp-Chat.",toWhole:"Oder einen ganzen WhatsApp-Chat vergleichen",vCodeTip:"Tipp: Vereinbart persönlich ein Familien-Codewort. Schick es nie per Nachricht.",advice:n=>`Bevor du Geld oder Codes schickst, hör die echte Stimme: Ruf ${n} unter der bekannten Nummer an, nicht im Chat.`,checkLede:"Für den echten Fingerabdruck braucht ChatEcht einen WhatsApp-Chat-Export. Ein Export ohne Medien reicht.",dropSmall:"Oder zieh die Datei hierher.",fCard:"Familienkarte"});
+// Shorter copy (06 Dec 2026): read less, act sooner. Same facts; exports stay WhatsApp-only.
+Object.assign(T.en,{lede:"Scammers can copy a name and photo – not how your friends and family write.",
+  tryHelp:"Paste a suspicious message from SMS, WhatsApp, Signal or Telegram.",
+  fpCap:"Example chat (Lukas). Switch between Normal and Taken over.",
+  qSingle:"Checks phrases, not writing style – for that, export the WhatsApp chat.",
+  checkLede:"Needs a WhatsApp chat export (without media).",
+  pfReq:n=>`${n} requests sent while checking`,pfIdle:"Start a check: this counter stays at 0.",
+  pfLockOn:"Network lock verified: this page can't send data.",pfLockOff:"Lock not checkable here. ChatEcht still sends nothing.",
+  pfOffOk:"Works offline: saved on this device.",pfOffWait:"Works offline after this first visit.",pfOffNow:"You're offline – and it still works.",
+  advice:n=>`Before you send money or codes, call ${n} on the number you know.`,
+  calm:"Everyone writes differently sometimes. The score is a hint, not proof or a guarantee.",
+  confTitle:"Compared history",
+  confD:{strong:()=>"Plenty for a reliable fingerprint.",good:()=>"Enough for a fingerprint.",limited:()=>"Rough fingerprint, so the score is turned down. A longer chat helps."},
+  sumFit:n=>`${n}'s recent messages fit their usual pattern.`,
+  sumTop:(m,c)=>`Biggest difference: ${m}${c>1?` (+${c-1} more)`:""}.`,
+  vCallHint:n=>`${n}'s known number:`,vAsk:"Ask something only the real person knows.",
+  vCodeTip:"Agree on a code word in person. Never send it.",vStore:"Stored only in this browser.",
+  nxPair:"Don't scan or enter any code. Check WhatsApp → Linked devices.",
+  nxCode:"Never pass on an SMS code. Call the number you know.",
+  nxVote:"Don't open the link. Call the number you know first.",
+  nxMoney:"Don't pay yet. Call the number you already know.",
+  nxPress:"Take your time. Call the number you know.",
+  nxNone:"No known scam phrase. One message isn't enough to be sure.",nxNoneL:"Compare a whole WhatsApp chat",checkTitle:"Compare a whole WhatsApp chat"});
+Object.assign(T.de,{lede:"Betrüger können Name und Foto kopieren – aber nicht, wie deine Freunde und Familie schreiben.",
+  tryHelp:"Füg eine verdächtige Nachricht ein – aus SMS, WhatsApp, Signal oder Telegram.",
+  fpCap:"Beispiel-Chat (Lukas). Wechsle zwischen Normal und Übernommen.",
+  qSingle:"Geprüft werden Formulierungen, nicht der Schreibstil – dafür den WhatsApp-Chat exportieren.",
+  checkLede:"Dafür brauchst du einen WhatsApp-Chat-Export (ohne Medien).",
+  pfReq:n=>`${n} Anfragen gesendet während der Prüfung`,pfIdle:"Starte eine Prüfung: Der Zähler bleibt bei 0.",
+  pfLockOn:"Netzwerk-Sperre geprüft: Diese Seite kann nichts senden.",pfLockOff:"Sperre hier nicht prüfbar. ChatEcht sendet trotzdem nichts.",
+  pfOffOk:"Funktioniert offline: auf diesem Gerät gespeichert.",pfOffWait:"Nach diesem ersten Besuch auch offline nutzbar.",pfOffNow:"Du bist offline – und es funktioniert trotzdem.",
+  advice:n=>`Bevor du Geld oder Codes schickst: Ruf ${n} unter der bekannten Nummer an.`,
+  calm:"Jeder schreibt mal anders. Der Wert ist ein Hinweis, kein Beweis und keine Garantie.",
+  confTitle:"Verglichener Verlauf",
+  confD:{strong:()=>"Reicht für einen verlässlichen Fingerabdruck.",good:()=>"Genug für einen Fingerabdruck.",limited:()=>"Grober Fingerabdruck, deshalb wird der Wert gedämpft. Ein längerer Chat hilft."},
+  sumFit:n=>`Die neuen Nachrichten von ${n} passen zum gewohnten Muster.`,
+  sumTop:(m,c)=>`Größter Unterschied: ${m}${c>1?` (+${c-1} weitere)`:""}.`,
+  vCallHint:n=>`Bekannte Nummer von ${n}:`,vAsk:"Frag etwas, das nur die echte Person weiß.",
+  vCodeTip:"Vereinbart persönlich ein Codewort. Schickt es nie per Nachricht.",vStore:"Nur in diesem Browser gespeichert.",
+  nxPair:"Nichts scannen, keinen Code eingeben. Prüfe WhatsApp → Verknüpfte Geräte.",
+  nxCode:"Gib nie einen SMS-Code weiter. Ruf die bekannte Nummer an.",
+  nxVote:"Öffne den Link nicht. Ruf zuerst die bekannte Nummer an.",
+  nxMoney:"Noch nicht bezahlen. Ruf die Nummer an, die du schon kennst.",
+  nxPress:"Lass dir Zeit. Ruf die bekannte Nummer an.",
+  nxNone:"Keine bekannte Masche. Eine Nachricht reicht nicht, um sicher zu sein.",nxNoneL:"Ganzen WhatsApp-Chat vergleichen",checkTitle:"Einen ganzen WhatsApp-Chat vergleichen"});
+const $ = id => document.getElementById(id);
+const reduced = ()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countTo(el, val, suffix){ if(reduced()){ el.textContent = val+suffix; return; } const t0=performance.now(), d=900; const step=now=>{ const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); el.textContent=Math.round(val*e)+suffix; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+const lvlOf = sc => sc<.35?"low":sc<.65?"medium":"high";
+const colOf = l => ({low:"var(--teal)",medium:"var(--amber)",high:"var(--claret)"}[l]);
+const sevW = s => Math.max(.08, Math.min(1, s/.7));
+const HCOL = {low:"var(--h-teal)",medium:"var(--h-amber)",high:"var(--h-red)"};
+// ---------- Writing fingerprint (SVG) ----------
+const FP_N = 13, FP = {};
+const fpSeed = P => P ? [P.wpm*.9, P.epm*5+P.lowStart*2.5, (P.q+P.excl)*7, P.ell*11+P.lowStart] : [3.1,4.4,2.2,1.3];
+function fpPath(i,k,s){
+  const cx=100, cy=110, r=9+i*6.6, gap=.62-i*.018, g0=Math.PI/2+.35*Math.sin(i*1.3+s[3]);
+  const dx=k*7*Math.sin(i*2.1+s[0]), dy=k*5*Math.cos(i*1.7+s[1]); let d="";
+  for(let j=0;j<=84;j++){
+    const th=g0+gap/2+(2*Math.PI-gap)*j/84;
+    const rad=r*(1+.04*Math.sin(2*th+s[0]+i*.35)+.028*Math.sin(3*th+s[1]-i*.2)) + k*r*.12*Math.sin(5*th+s[2]+i*1.9) + k*1.1*Math.sin(9*th+i);
+    d+=(j?"L":"M")+(cx+dx+rad*Math.cos(th)).toFixed(1)+" "+(cy+dy+rad*1.16*Math.sin(th)).toFixed(1);
+  }
+  return d;
+}
+function fpMake(id){
+  const svg=$(id), mk=g=>{ g.innerHTML=Array.from({length:FP_N},()=>'<path pathLength="100"/>').join(""); return [...g.children]; };
+  const st = FP[id] = {baseG:svg.querySelector(".base"), base:mk(svg.querySelector(".base")), live:mk(svg.querySelector(".live")), k:0, seed:fpSeed(null), raf:0};
+  st.base.forEach((p,i)=>p.setAttribute("d",fpPath(i,0,st.seed))); fpLive(st);
+}
+function fpLive(st){
+  const k=st.k; st.baseG.style.opacity=(.95-.5*k).toFixed(2);
+  st.live.forEach((p,i)=>{ p.setAttribute("d",fpPath(i,k,st.seed)); p.style.opacity=Math.min(1,k*1.8).toFixed(2); p.setAttribute("stroke-dasharray", k<.06?"100 0":`${(9-4*k).toFixed(1)} ${(1.5+5*k).toFixed(1)}`); });
+}
+function fpSet(id, seed, target){
+  const st=FP[id];
+  if(seed && seed.join()!==st.seed.join()){ st.seed=seed; st.base.forEach((p,i)=>p.setAttribute("d",fpPath(i,0,seed))); }
+  cancelAnimationFrame(st.raf);
+  if(reduced()){ st.k=target; fpLive(st); return; }
+  const k0=st.k, t0=performance.now();
+  const step=now=>{ const u=Math.min(1,(now-t0)/850), e=1-Math.pow(1-u,3); st.k=k0+(target-k0)*e; fpLive(st); if(u<1) st.raf=requestAnimationFrame(step); };
+  st.raf=requestAnimationFrame(step);
+}
+function marks(txt){
+  const ranges=[];
+  CATS.forEach(([w,res],ci)=>res.forEach(r=>{ const g=new RegExp(r.source, r.flags.replace("g","")+"g"); for(const m of txt.matchAll(g)) if(m[0]) ranges.push([m.index,m.index+m[0].length,ci]); }));
+  ranges.sort((a,b)=>a[0]-b[0]);
+  let out="", pos=0;
+  for(const [s0,e,ci] of ranges){ if(e<=pos) continue; const st=Math.max(s0,pos); out+=esc(txt.slice(pos,st))+`<mark class="${ci===4||ci===5?"mid":"hi"}">${esc(txt.slice(st,e))}</mark>`; pos=e; }
+  return out+esc(txt.slice(pos))+"\n";
+}
+
+let lastQ = null;
+function renderQuick(){
+  const txt = $("qText").value, box = $("qRes"), card = $("qCard");
+  $("qBack").innerHTML = txt ? marks(txt) : "";
+  if(!txt.trim()){ card.hidden = true; box.innerHTML = ""; $("qNext").innerHTML = ""; lastQ = null; return; }
+  const r = quickCheck(txt), lvl = lvlOf(r.score);
+  card.hidden = false;
+  fpSet("fpQuick", null, r.score);
+  $("qNum").textContent = Math.round(r.score*100)+"%"; $("qNum").style.color = HCOL[lvl];
+  $("qLv").textContent = t("qLvl")[lvl]; $("qLv").style.color = HCOL[lvl];
+  box.innerHTML = (r.sig.length
+    ? r.sig.map(s=>`<div class="tag"><i style="background:${s.sev<.35?"var(--h-amber)":"var(--h-red)"}"></i><span><b>${esc(s.title)}</b> – ${esc(s.detail)}</span></div>`).join("")
+    : `<div class="tag"><i style="background:var(--h-teal)"></i><span>${esc(t("qNone"))}</span></div>`)
+    + (r.sig.length ? `<div class="qacts"><button type="button" id="qShare">${esc(t("share"))}</button></div>` : "");
+  $("qNext").innerHTML = nextHTML(nextStep(r.sig, true));
+  lastQ = r;
+}
+
+// ---------- UI ----------
+let chat = null, current = null;
+const meKey = "cg-me";
+function sameName(a,b){ const n=s=>(s||"").replace(/~/g,"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s/g,""); return !!b && n(a)===n(b); }
+function defaultChoice(){
+  const P = chat.people, me = store.get(meKey);
+  if(P.length===1) return [P[0],true];
+  const titled = P.find(p=>sameName(p,chat.title));
+  if(P.length===2 && titled){ const other=P.find(p=>p!==titled); if(!me) store.set(meKey,other); return [titled,true]; }
+  const others = P.filter(p=>!sameName(p,me));
+  if(me && others.length<P.length) return [others[0], others.length===1];
+  return [P[0],false];
+}
+function load(c){
+  chat = c; $("err").textContent = "";
+  if(!chat.people.length){ $("err").textContent = t("eNone"); return; }
+  current = defaultChoice()[0]; renderPicker(); run();
+}
+function renderPicker(){
+  const box = $("pickBox"); if(!chat || chat.people.length<2){ box.classList.remove("on"); return; }
+  box.classList.add("on"); $("pickTitle").textContent = t("who");
+  const me = store.get(meKey);
+  $("chips").innerHTML = chat.people.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${p===current}" ${sameName(p,me)?"disabled":""}>${esc(p)} <span class="me">${sameName(p,me)?"("+esc(t("you"))+")":"· "+chat.counts[p]}</span></button>`).join("");
+  const other = chat.people.find(p=>p!==current && !sameName(p,me));
+  $("meHint").innerHTML = me && chat.people.some(p=>sameName(p,me))
+    ? `${esc(t("meHint")(me))}<button type="button" id="meClear">${esc(t("meClear"))}</button>`
+    : other ? `${esc(t("meHint")(other))}<button type="button" id="meSet" data-n="${esc(other)}">${esc(t("meYes"))}</button>` : "";
+}
+function run(){
+  const rep = $("report");
+  try { const a = assess(chat, current); render(a); rep.classList.add("on"); }
+  catch(e){ rep.classList.remove("on"); $("err").textContent = e.message; }
+}
+let showCode = false, lastA = null;
+const normName = s=>(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[\s~]/g,"");
+const phones = ()=>{ try{ return JSON.parse(store.get("cg-phones")||"{}"); }catch{ return {}; } };
+function summary(a){
+  const hrs = a.hist.map((c,h)=>[h,c]).sort((x,y)=>y[1]-x[1]).slice(0,3).filter(x=>x[1]).map(x=>String(x[0]).padStart(2,"0")+":00").sort().join(", ");
+  if(a.score<.35 || !a.sig.length) return t("sumFit")(a.name);
+  const top = a.sig.reduce((m,x)=>x.sev>m.sev?x:m);
+  return t("sumTop")(top.title, a.sig.length);
+}
+function renderVerify(a){
+  const box = $("verify"); lastA = a;
+  if(a.score<.35){ box.classList.remove("on"); box.innerHTML=""; return; }
+  box.classList.add("on");
+  const num = phones()[normName(a.name)], code = store.get("cg-code")||"";
+  const digits = (num||"").replace(/[^\d+]/g,"");
+  const call = num ? `<a class="call" href="tel:${esc(digits)}">📞 ${esc(t("vCall")(a.name))}</a><p class="small">${esc(num)} · <button type="button" class="linkbtn" id="vChange">${esc(t("vChange"))}</button></p>`
+    : `<p style="margin:0">${esc(t("vCallHint")(a.name))}</p><div class="row"><input id="vPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(t("vPhone"))}" aria-label="${esc(t("vPhone"))}"><button type="button" id="vSavePhone">${esc(t("vSave"))}</button></div>`;
+  const codeHtml = code ? `<div class="row" style="align-items:center"><span>🔑 ${esc(t("vCodeAsk"))}</span><button type="button" class="linkbtn" id="vToggle">${esc(showCode?code:t("vShow"))}</button></div>`
+    : `<p style="margin:0">${esc(t("vCodeTip"))}</p><div class="row"><input id="vCode" type="password" autocomplete="off" placeholder="${esc(t("vCodePh"))}" aria-label="${esc(t("vCodePh"))}"><button type="button" id="vSaveCode">${esc(t("vSave"))}</button></div>`;
+  box.innerHTML = `<h3 style="margin:0">${esc(t("vTitle"))}</h3>${call}<div style="display:grid;gap:6px"><span>${esc(t("vNote"))}</span><em>„${esc(t("vNoteMsg"))}“</em><button type="button" class="linkbtn" id="vCopyMsg">${esc(t("vCopy"))}</button></div><ul><li>${esc(t("vAsk"))}</li></ul>${codeHtml}<p class="small">${esc(t("vStore"))}</p>`;
+}
+function render(a){
+  const lvl = lvlOf(a.score), col = colOf(lvl);
+  if(!FP.fpReport) fpMake("fpReport"); fpSet("fpReport", fpSeed(a.B), a.score);
+  countTo($("score"), Math.round(a.score*100), "%"); $("score").style.color = HCOL[lvl];
+  $("level").textContent = t("lvlT")[lvl](a.name); $("level").style.color = HCOL[lvl];
+  $("levelD").textContent = t("lvlD")[lvl];
+  $("calm").textContent = t("calm");
+  $("sub").textContent = t("sub")(a.rc,a.bc,a.name);
+  const cl = a.bc>=300?"strong":a.bc>=50?"good":"limited", bars = {strong:3,good:2,limited:1}[cl];
+  $("conf").innerHTML = `<div class="ch"><span>${esc(t("confTitle"))}</span><span>${esc(t("conf")[cl])}</span></div><div class="meter" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=bars?"on":""}"></i>`).join("")}</div><p>${esc(t("confD")[cl](a.bc,a.rc,a.name))}</p>`;
+  { const n = nextStep(a.sig.filter(s=>s.cat==="scam"), false), el = $("next");
+    $("advice").textContent = n ? n.txt : t("advice")(a.name); el.hidden = !n; el.innerHTML = n ? `<a href="${n.href}">${esc(n.link)}</a>` : ""; }
+  $("summary").textContent = summary(a);
+  renderVerify(a); lastReport = a; $("shareToast").textContent = ""; stopSpeak();
+  const dot = {scam:"var(--claret)",time:"var(--amber)",style:"var(--teal)"};
+  $("signals").innerHTML = a.sig.length ? a.sig.map(s=>`<div class="sig"><div class="row1"><b><i style="background:${dot[s.cat]}"></i>${esc(s.title)}</b><div class="bar" aria-hidden="true"><i style="background:${dot[s.cat]}" data-w="${sevW(s.sev)}"></i></div></div><p>${esc(s.detail)}</p></div>`).join("") : `<p class="ok">${esc(t("match")(a.name))}</p>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("signals").querySelectorAll(".bar i").forEach(b=>b.style.width=(+b.dataset.w*100)+"%")));
+  const peak = Math.max(...a.hist,1);
+  $("strip").innerHTML = a.hist.map((c,h)=>`<span class="${a.recHours.includes(h)?"r":""}" style="background-color:color-mix(in srgb,var(--teal) ${Math.round(10+90*c/peak)}%,transparent)" title="${String(h).padStart(2,"0")}:00 · ${c}"></span>`).join("");
+  const pct = v=>Math.round(v*100)+"%", keys=(o,n)=>Object.keys(o).slice(0,n).join(" ")||"–";
+  const ch = (b,r,fl)=>Math.abs(b-r)/Math.max(b,fl)>=.5, R=a.R, B=a.B;
+  const rows = [[B.wpm.toFixed(1),R.wpm.toFixed(1),ch(B.wpm,R.wpm,3)],[B.epm.toFixed(1),R.epm.toFixed(1),ch(B.epm,R.epm,.3)],
+    [keys(B.emojis,3),keys(R.emojis,3),Object.keys(R.emojis).length&&Object.keys(R.emojis).every(e=>!(e in B.emojis))],
+    [pct(B.lowStart),pct(R.lowStart),Math.abs(B.lowStart-R.lowStart)>=.35],[pct(B.excl),pct(R.excl),Math.abs(B.excl-R.excl)>=.35],
+    [pct(B.q),pct(R.q),Math.abs(B.q-R.q)>=.35],[keys(B.opens,2),keys(R.opens,2),Object.keys(R.opens).length&&Object.keys(R.opens).every(w=>!(w in B.opens))],
+    ["±"+B.sd.toFixed(1),"±"+R.sd.toFixed(1),Math.abs(R.sd-B.sd)/Math.max(B.sd,2)>=.5],[pct(B.emoMsg),pct(R.emoMsg),Math.abs(R.emoMsg-B.emoMsg)>=.4],
+    [keys(Object.fromEntries(top(B.fw,3)),3),keys(Object.fromEntries(top(R.fw,3)),3),B.fwN>=20&&R.fwN>=4&&!Object.keys(R.fw).some(w=>w in B.fw)]];
+  $("cmp").innerHTML = rows.map((r,i)=>`<tr><td>${esc(t("rows")[i])}</td><td class="n">${esc(r[0])}</td><td class="n ${r[2]?"chg":""}">${esc(r[1])}${r[2]?" ⚠︎":""}</td></tr>`).join("");
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{ const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v; });
+  $("brand").textContent = t("brand");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  $("qText").placeholder = t("qPh");
+  if(chat){ renderPicker(); run(); }
+  renderPreview(); if($("qText").value.trim()) renderQuick();
+  if(typeof renderProof==="function" && $("pfReq").textContent) renderProof();
+  if(typeof updateSpeak==="function") updateSpeak();
+}
+async function readFile(file){
+  startCheck();
+  $("err").textContent = "";
+  try{
+    let text;
+    const head = new Uint8Array(await file.slice(0,4).arrayBuffer());
+    if(head[0]===0x50 && head[1]===0x4B){
+      if(!window.JSZip) throw new Error(t("eZipLib"));
+      const zip = await JSZip.loadAsync(file);
+      const files = Object.values(zip.files).filter(f=>!f.dir && /\.txt$/i.test(f.name) && !f.name.startsWith("__MACOSX/"));
+      const entry = files.find(f=>f.name.split("/").pop()==="_chat.txt") || files[0];
+      if(!entry) throw new Error(t("eZip"));
+      text = await entry.async("string");
+    } else text = await file.text();
+    load(parse(text, titleFrom(file.name))); showReport();
+  } catch(e){ $("err").textContent = e.message; $("report").classList.remove("on"); }
+}
+
+// ---------- Events ----------
+const input = $("file"), drop = $("drop");
+$("pick").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } });
+input.addEventListener("change", ()=>{ if(input.files[0]) readFile(input.files[0]); input.value=""; });
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e=>{ const f=e.dataTransfer.files[0]; if(f) readFile(f); });
+// ---------- Hero live preview ----------
+let pvKind = true;
+function renderPreview(){
+  const a = assess(sample(pvKind),"Lukas"), lvl = lvlOf(a.score);
+  $("pvBad").setAttribute("aria-pressed", String(pvKind)); $("pvOk").setAttribute("aria-pressed", String(!pvKind));
+  fpSet("fpHero", fpSeed(a.B), a.score);
+  countTo($("pvScore"), Math.round(a.score*100), "%"); $("pvScore").style.color = HCOL[lvl];
+  $("pvLevel").textContent = t("lvlT")[lvl](a.name); $("pvLevel").style.color = HCOL[lvl];
+  $("fpCap").textContent = t("fpCap");
+}
+function showReport(){ const r=$("pickBox").classList.contains("on")?$("pickBox"):$("report"); r.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }
+const pvPick = kind => { pvKind=kind; renderPreview(true); };
+$("pvBad").addEventListener("click", ()=>pvPick(true));
+$("pvOk").addEventListener("click", ()=>pvPick(false));
+$("pvOpen").addEventListener("click", ()=>{ startCheck(); load(sample(pvKind)); showReport(); });
+$("trySample").addEventListener("click", e=>{ e.preventDefault(); startCheck(); load(sample(true)); showReport(); });
+$("chips").addEventListener("click", e=>{ const b=e.target.closest(".chip"); if(!b) return; current = chat.people[+b.dataset.i]; renderPicker(); run(); });
+$("meHint").addEventListener("click", e=>{
+  if(e.target.id==="meSet"){ store.set(meKey, e.target.dataset.n); if(sameName(current,e.target.dataset.n)) current = defaultChoice()[0]; }
+  else if(e.target.id==="meClear"){ store.set(meKey, null); }
+  else return;
+  renderPicker(); run();
+});
+$("verify").addEventListener("click", e=>{
+  if(!lastA) return;
+  const id = e.target.id;
+  if(id==="vSavePhone"){ const v=$("vPhone").value.trim(); if(v.replace(/[^\d+]/g,"").length<5) return; const p=phones(); p[normName(lastA.name)]=v; store.set("cg-phones",JSON.stringify(p)); }
+  else if(id==="vChange"){ const p=phones(); delete p[normName(lastA.name)]; store.set("cg-phones",JSON.stringify(p)); }
+  else if(id==="vSaveCode"){ const v=$("vCode").value.trim(); if(!v) return; store.set("cg-code",v); }
+  else if(id==="vToggle"){ showCode=!showCode; }
+  else if(id==="vCopyMsg"){ navigator.clipboard?.writeText(t("vNoteMsg")).then(()=>{ e.target.textContent=t("vCopied"); }).catch(()=>{}); return; }
+  else return;
+  renderVerify(lastA);
+});
+$("qText").addEventListener("input", ()=>{ startCheck(); renderQuick(); });
+$("qText").addEventListener("scroll", ()=>{ $("qBack").scrollTop=$("qText").scrollTop; });
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click", ()=>{ lang=b.dataset.lang; ChatEcht.setLang(lang); store.set("cg-lang",lang); applyLang(); }));
+// ---------- Ask someone you trust (Web Share, text only, never the chat) ----------
+let lastReport = null;
+async function shareText(text){
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); $("shareToast").textContent = t("copied"); }catch{ $("shareToast").textContent = text; }
+}
+$("shareBtn").addEventListener("click", ()=>{ const a=lastReport; if(!a) return; shareText(t("shareMsg")(a.name, Math.round(a.score*100), a.sig.slice(0,2).map(s=>s.title).join(", "))); });
+$("qRes").addEventListener("click", e=>{ if(e.target.id!=="qShare"||!lastQ) return; const why=lastQ.sig.map(s=>s.title).join(", "); const txt=t("shareQuick")(Math.round(lastQ.score*100), why);
+  if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else navigator.clipboard?.writeText(txt).then(()=>{ e.target.textContent=t("copied"); }).catch(()=>{}); });
+
+// ---------- Read aloud (on-device voices only) ----------
+const synth = window.speechSynthesis;
+function localVoice(){ if(!synth) return null; const v = synth.getVoices().filter(v=>v.localService && v.lang && v.lang.toLowerCase().startsWith(lang)); return v.find(x=>x.default)||v[0]||null; }
+function stopSpeak(){ if(synth && synth.speaking) synth.cancel(); $("speakLbl").textContent = t("speak"); }
+function updateSpeak(){ $("speakBtn").hidden = !localVoice(); }
+if(synth){ updateSpeak(); synth.addEventListener?.("voiceschanged", updateSpeak); }
+$("speakBtn").addEventListener("click", ()=>{
+  if(!synth || !lastReport) return;
+  if(synth.speaking){ stopSpeak(); return; }
+  const v = localVoice(); if(!v) return;
+  const u = new SpeechSynthesisUtterance([$("level").textContent, $("levelD").textContent, $("advice").textContent].join(". "));
+  u.voice = v; u.lang = v.lang; u.rate = .95; u.onend = ()=>{ $("speakLbl").textContent = t("speak"); };
+  $("speakLbl").textContent = t("stop"); synth.speak(u);
+});
+
+// ---------- Proof, not promises ----------
+let lockOK = null, reqAfterLoad = 0, checking = false;
+const startCheck = ()=>{ if(!checking){ checking = true; reqAfterLoad = 0; renderProof(); } };
+function renderProof(){
+  $("pfReq").innerHTML = checking ? `<b>${reqAfterLoad}</b> ${esc(t("pfReq")(reqAfterLoad).replace(/^\d+\s/,""))}` : esc(t("pfIdle"));
+  const L=$("pfLock"); L.className = lockOK?"on":"off"; L.querySelector("span").textContent = lockOK?t("pfLockOn"):t("pfLockOff");
+  const O=$("pfOff"), ready = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  O.className = (ready||!navigator.onLine)?"on":"off"; O.querySelector("span").textContent = !navigator.onLine ? t("pfOffNow") : ready ? t("pfOffOk") : t("pfOffWait");
+}
+addEventListener("securitypolicyviolation", e=>{ if(/connect-src/.test(e.effectiveDirective||e.violatedDirective||"")){ lockOK = true; renderProof(); } });
+addEventListener("load", ()=>{
+  if("PerformanceObserver" in window){ try{ new PerformanceObserver(l=>{ if(checking){ reqAfterLoad += l.getEntries().filter(e=>!e.name.includes("__probe__")).length; renderProof(); } }).observe({type:"resource"}); }catch{} }
+  // Probe: try to send one empty request. With the network lock on, the browser blocks it before it leaves the device.
+  try{ fetch("/__probe__",{method:"POST",body:"",cache:"no-store"}).then(()=>{ if(lockOK===null) lockOK=false; renderProof(); },()=>{ setTimeout(()=>{ if(lockOK===null) lockOK=false; renderProof(); },50); }); }catch{ lockOK=false; }
+  renderProof();
+});
+addEventListener("online", renderProof); addEventListener("offline", renderProof);
+
+$("wipeBtn").addEventListener("click", async ()=>{
+  ["cg-lang","cg-me","cg-phones","cg-code"].forEach(k=>store.set(k,null));
+  try{ if(window.caches) for(const k of await caches.keys()) await caches.delete(k); }catch{}
+  try{ if(navigator.serviceWorker) for(const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); }catch{}
+  $("qText").value=""; $("qBack").innerHTML=""; $("qRes").innerHTML=""; $("qCard").hidden=true; chat=null; $("report").classList.remove("on"); $("pickBox").classList.remove("on");
+  $("wipeToast").textContent = t("wiped"); renderProof();
+});
+
+// ---------- Offline + Android share target ----------
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+  navigator.serviceWorker.register("/sw.js").then(()=>navigator.serviceWorker.ready).then(renderProof).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange", renderProof);
+}
+(async()=>{
+  if(!new URLSearchParams(location.search).has("shared") || !window.caches) return;
+  history.replaceState(null,"","/");
+  try{
+    const c = await caches.open("chatecht-share"), res = await c.match("/shared-file"); if(!res) return;
+    const name = decodeURIComponent(res.headers.get("X-Name")||"chat.txt"), blob = await res.blob();
+    await c.delete("/shared-file");
+    await readFile(new File([blob], name)); showReport();
+  }catch{}
+})();
+
+fpMake("fpHero"); fpMake("fpQuick");
+applyLang();
+renderProof();
+}
+</script>
+</body>
+</html>

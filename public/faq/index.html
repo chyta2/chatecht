@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>
+  // Old links like /faq/#de-ghost-pairing: these answers moved to /tipps/, so forward there before anything renders.
+  if (/^#(de|en)-(own-account|warning-signs|protect|ghost-pairing|hijacked|verify)$/.test(location.hash)) location.replace('/tipps/' + location.hash);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatEcht – Häufige Fragen</title>
+<meta name="description" content="Was ChatEcht kann und was nicht: Datenschutz, Zuverlässigkeit, Chat-Export und Geräte – kurz beantwortet.">
+<link rel="canonical" href="https://chatecht.de/faq/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#10233a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ChatEcht">
+<meta property="og:url" content="https://chatecht.de/faq/">
+<meta property="og:title" content="ChatEcht – Häufige Fragen">
+<meta property="og:description" content="Was ChatEcht kann, was nicht und wie du einen WhatsApp-Chat exportierst.">
+<meta property="og:image" content="https://chatecht.de/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- No external fonts, scripts or trackers. -->
+<style>
+  /* Same ink-blue system as the home page. System fonts only. */
+  :root { color-scheme: light dark;
+    --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
+    --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .bar { background: var(--h-bg); color: var(--h-ink); }
+  .bar .in { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bar .home { color: var(--h-ink); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .bar :focus-visible { outline-color: var(--h-teal); }
+  /* one language switch for every page: DE | EN */
+  .lang { display: flex; gap: 2px; border: 1px solid var(--h-line); border-radius: 10px; padding: 2px; }
+  .lang button, .lang a { border: 0; background: none; color: var(--h-mute); padding: 0 16px; min-height: 44px; min-width: 52px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .lang button[aria-pressed="true"] { background: var(--h-ink); color: var(--h-bg); }
+  .lang a:hover, .lang button:hover { color: var(--h-ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+  h2 { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; margin: 1.8em 0 .4em; }
+  section > h2:first-of-type, section > nav + h2 { margin-top: .9em; }
+  h3 { font-size: 1.05rem; margin: 1.6em 0 .2em; }
+  p { max-width: 68ch; }
+  .muted { color: var(--mute); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; max-width: 68ch; }
+  .card p { margin: .3em 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section > nav { display: flex; gap: 4px 18px; flex-wrap: wrap; padding-top: 10px; }
+  section > nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot { border-top: 1px solid var(--line); margin-top: 8px; }
+  .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+  .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
+  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  [data-lang] { display: none; }
+  body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
+  body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
+  h1 { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; margin: .7em 0 .3em; }
+  .lead { font-size: 1.08rem; color: var(--mute); max-width: 60ch; }
+  section > h2 { font-size: 1.35rem; margin: 1.8em 0 .5em; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; }
+  details > summary { list-style: none; cursor: pointer; font-weight: 700; padding: 14px 52px 14px 18px; min-height: 52px; position: relative; display: flex; align-items: center; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2.5px solid var(--mute); border-bottom: 2.5px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
+  details[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  details > :not(summary) { margin-left: 18px; margin-right: 18px; }
+  details > :last-child { margin-bottom: 16px; }
+  ul { padding-left: 1.2em; margin: .2em 0; }
+  li { margin: .3em 0; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; background: var(--teal); color: var(--on-teal); padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .cardlink { display: block; margin-top: 26px; background: var(--h-bg); color: var(--h-ink); border-radius: 14px; padding: 16px 18px; text-decoration: none; }
+  .cardlink b { display: block; font-family: var(--serif); font-size: 1.2rem; }
+  .cardlink span { color: var(--h-mute); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  details[id] { scroll-margin-top: 16px; }
+  .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Kann ChatEcht sehen, wer hinter einem Konto steckt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Kein Tool kann von außen sehen, wer ein fremdes Konto bei SMS, WhatsApp, Signal oder Telegram bedient. Apps, die behaupten, Messenger zu überwachen, sind selbst Betrug. ChatEcht vergleicht nur den Schreibstil und typische Betrugsmaschen und gibt dir eine ruhige zweite Meinung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden meine Chats hochgeladen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Prüfung läuft komplett in deinem Browser. Nichts wird an uns oder andere gesendet oder gespeichert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie exportiere ich einen WhatsApp-Chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPhone: Chat öffnen, oben auf den Namen tippen, Chat exportieren, Ohne Medien. Android: Chat öffnen, ⋮, Mehr, Chat exportieren, Ohne Medien. Dann die .zip- oder .txt-Datei auf chatecht.de auswählen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert ChatEcht auch mit SMS, Signal oder Telegram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zum Teil. Den Schnell-Check kannst du mit jeder eingefügten Nachricht nutzen – per SMS, WhatsApp, Signal oder Telegram. Der Vergleich mit dem Schreib-Fingerabdruck braucht einen WhatsApp-Chat-Export; Signal und SMS bieten keinen Export einzelner Chats, und das Exportformat von Telegram wird nicht unterstützt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie zuverlässig ist das Ergebnis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatEcht gibt Wahrscheinlichkeiten, keine Gewissheit. Für einen Vergleich braucht es mindestens 13 Nachrichten der Person; ab 50 früheren Nachrichten ist die Grundlage gut, ab 300 stark. Eine einzelne Nachricht wird nur auf bekannte Betrugsmaschen geprüft. Geht es um Geld oder Codes, ruf die Person unter der bekannten Nummer an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert ChatEcht auf iPhone, Android und offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. ChatEcht läuft in jedem aktuellen Browser auf iPhone, Android und Computer, ohne Konto. Nach dem ersten Besuch funktioniert die Seite auch offline."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="de">
+<header class="bar"><div class="in">
+  <a class="home" href="/">← ChatEcht</a>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-set="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+    <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+</div></header>
+<main>
+
+  <!-- ===================== DEUTSCH ===================== -->
+  <section data-lang="de">
+    <h1>ChatEcht – Häufige Fragen</h1>
+    <p class="lead">Was ChatEcht kann, was nicht – und wie du einen WhatsApp-Chat exportierst.</p>
+    <p>Du vermutest, dass ein Konto übernommen wurde? <a class="more" href="/tipps/">Zu den Sicherheits-Tipps</a></p>
+
+    <details id="de-who">
+      <summary>Kann ChatEcht sehen, wer hinter einem Konto steckt?</summary>
+      <p><strong>Nein – und das kann kein Tool.</strong> Von außen lässt sich nicht sehen, wer ein fremdes Konto bei SMS, WhatsApp, Signal oder Telegram bedient. Apps, die behaupten, Messenger zu „überwachen“ oder zu „tracken“, sind selbst Betrug.</p>
+      <p>ChatEcht vergleicht nur, ob neue Nachrichten zum bisherigen Schreibstil passen, und sucht typische Betrugsmaschen. Das Ergebnis ist eine <strong>ruhige zweite Meinung</strong>, keine Gewissheit: Ein niedriger Wert beruhigt, ein auffälliger Wert ist ein Anlass, kurz anzurufen.</p>
+    </details>
+    <details id="de-uploaded">
+      <summary>Werden meine Chats hochgeladen?</summary>
+      <p>Nein. Die Prüfung läuft komplett <strong>in deinem Browser</strong>. Nichts wird an uns oder andere gesendet oder gespeichert. Mehr in der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
+    </details>
+    <details id="de-export">
+      <summary>Wie exportiere ich einen WhatsApp-Chat?</summary>
+      <ul>
+        <li><strong>iPhone:</strong> Chat öffnen → oben auf den Namen tippen → <strong>Chat exportieren</strong> → <strong>Ohne Medien</strong>.</li>
+        <li><strong>Android:</strong> Chat öffnen → <strong>⋮</strong> → Mehr → <strong>Chat exportieren</strong> → <strong>Ohne Medien</strong>.</li>
+        <li>Speichere die Datei (.zip oder .txt) und wähle sie auf <a href="../">chatecht.de</a> aus.</li>
+      </ul>
+    </details>
+    <details id="de-messengers">
+      <summary>Funktioniert ChatEcht auch mit SMS, Signal oder Telegram?</summary>
+      <p>Zum Teil. Den <strong>Schnell-Check</strong> kannst du mit jeder Nachricht nutzen, die du einfügst – egal ob per SMS, WhatsApp, Signal oder Telegram. Er sucht nach bekannten deutschen und englischen Übernahme-Formulierungen.</p>
+      <p>Der <strong>Vergleich mit dem Schreib-Fingerabdruck</strong> braucht einen WhatsApp-Chat-Export. Signal und SMS bieten keinen Export einzelner Chats, und das Exportformat von Telegram wird nicht unterstützt.</p>
+    </details>
+    <details id="de-reliable">
+      <summary>Wie zuverlässig ist das Ergebnis?</summary>
+      <p>ChatEcht gibt <strong>Wahrscheinlichkeiten, keine Gewissheit</strong>. Für einen Vergleich braucht es mindestens 13 Nachrichten der Person. Je mehr frühere Nachrichten, desto verlässlicher: Ab 50 ist die Grundlage gut, ab 300 stark. Der Bericht zeigt dir, wie viel verglichen wurde.</p>
+      <p>Eine einzelne Nachricht im Schnell-Check wird nur auf bekannte Betrugsmaschen geprüft, nicht auf den Schreibstil. Geht es um Geld oder Codes, ruf die Person immer unter der bekannten Nummer an.</p>
+    </details>
+    <details id="de-devices">
+      <summary>Funktioniert ChatEcht auf iPhone, Android und offline?</summary>
+      <p>Ja. ChatEcht läuft in jedem aktuellen Browser auf iPhone, Android und Computer, ohne Konto. Nach dem ersten Besuch funktioniert die Seite auch offline.</p>
+      <p>Auf Android kannst du den Chat-Export direkt über „Teilen“ an ChatEcht schicken, wenn du die Seite zum Startbildschirm hinzugefügt hast.</p>
+    </details>
+
+    <a class="cta" href="../">Jetzt einen Chat prüfen</a>
+    <p class="muted" style="margin-top:18px">Geht es um Geld oder Codes: Ruf die Person immer unter ihrer bekannten Nummer an.</p>
+  </section>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <section data-lang="en">
+    <h1>ChatEcht – Frequently asked questions</h1>
+    <p class="lead">What ChatEcht can do, what it can't – and how to export a WhatsApp chat.</p>
+    <p>Think an account was taken over? <a class="more" href="/tipps/#en">See the safety tips</a></p>
+
+    <details id="en-who">
+      <summary>Can ChatEcht see who is behind an account?</summary>
+      <p><strong>No – and no tool can.</strong> Nobody can see from the outside who is using someone else's account on SMS, WhatsApp, Signal or Telegram. Apps that claim to "monitor" or "track" messengers are scams themselves.</p>
+      <p>ChatEcht only compares whether new messages match the person's usual writing style and looks for common scam tricks. The result is a <strong>calm second opinion</strong>, not certainty: a low score reassures you, an unusual one is a reason to make a quick call.</p>
+    </details>
+    <details id="en-uploaded">
+      <summary>Are my chats uploaded?</summary>
+      <p>No. The check runs entirely <strong>in your browser</strong>. Nothing is sent to us or anyone else, and nothing is stored. More in the <a href="../datenschutz/#en-privacy">privacy policy</a>.</p>
+    </details>
+    <details id="en-export">
+      <summary>How do I export a WhatsApp chat?</summary>
+      <ul>
+        <li><strong>iPhone:</strong> open the chat → tap the name at the top → <strong>Export chat</strong> → <strong>Without media</strong>.</li>
+        <li><strong>Android:</strong> open the chat → <strong>⋮</strong> → More → <strong>Export chat</strong> → <strong>Without media</strong>.</li>
+        <li>Save the file (.zip or .txt) and choose it on <a href="../">chatecht.de</a>.</li>
+      </ul>
+    </details>
+    <details id="en-messengers">
+      <summary>Does ChatEcht work with SMS, Signal or Telegram?</summary>
+      <p>Partly. You can use the <strong>quick check</strong> with any message you paste – from SMS, WhatsApp, Signal or Telegram. It looks for known German and English takeover phrases.</p>
+      <p>The <strong>writing-fingerprint comparison</strong> needs a WhatsApp chat export. Signal and SMS don't offer an export of single chats, and Telegram's export format isn't supported.</p>
+    </details>
+    <details id="en-reliable">
+      <summary>How reliable is the result?</summary>
+      <p>ChatEcht gives <strong>probabilities, not certainty</strong>. A comparison needs at least 13 messages from the person. The more earlier messages, the more reliable: from 50 the baseline is good, from 300 strong. The report shows how much was compared.</p>
+      <p>A single message in the quick check is only checked for known scam tricks, not for writing style. If money or codes are involved, always call the person on the number you already know.</p>
+    </details>
+    <details id="en-devices">
+      <summary>Does ChatEcht work on iPhone, Android and offline?</summary>
+      <p>Yes. ChatEcht runs in any current browser on iPhone, Android and computers, without an account. After your first visit the page also works offline.</p>
+      <p>On Android you can send the chat export straight to ChatEcht via "Share" once you've added the page to your home screen.</p>
+    </details>
+
+    <a class="cta" href="../">Check a chat now</a>
+    <p class="muted" style="margin-top:18px">If money or codes are involved: always call the person on the number you already know.</p>
+  </section>
+
+</main>
+<footer class="foot"><div class="in">
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheits-Tipps</a><a href="/faq/">FAQ</a><a href="/karte/">Familienkarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Family card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
+</div></footer>
+<script>
+  const buttons = document.querySelectorAll('.lang button');
+  function setLang(lang) {
+    document.body.className = lang;
+    document.documentElement.lang = lang;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
+    try { localStorage.setItem('cg-lang', lang); } catch {}
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  let saved = null; try { saved = localStorage.getItem('cg-lang'); } catch {}
+  const hl = location.hash === '#en' ? 'en' : location.hash === '#de' ? 'de' : null;
+  setLang(hl || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'));
+  // Deep links from the checker, e.g. /faq/#en-reliable: switch language, open that answer, scroll to it.
+  function openHash() {
+    const id = decodeURIComponent(location.hash.slice(1)), m = /^(de|en)-/.exec(id), d = id && document.getElementById(id);
+    if (!m || !d || d.tagName !== 'DETAILS') return;
+    setLang(m[1]); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true });
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+</script>
+</body>
+</html>
