@@ -1,5 +1,7 @@
 # ChatEcht
 
+**[Try ChatEcht](https://chatecht.de/)**
+
 ChatEcht helps you check suspicious messages that appear to come from friends and family (Freunde und Familie).
 
 - **Quick check** accepts pasted message text from SMS, WhatsApp, Signal, and Telegram.
