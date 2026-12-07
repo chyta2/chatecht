@@ -1,8 +1,8 @@
 {
-  "name": "ChatEcht – Ist das wirklich dein Kontakt?",
+  "name": "ChatEcht",
   "short_name": "ChatEcht",
-  "description": "Prüft im Browser, ob neue WhatsApp-Nachrichten zum üblichen Schreibstil passen. Nichts wird hochgeladen.",
-  "lang": "de",
+  "description": "Is that message really from your friends or family? Checks it in your browser. Nothing is uploaded.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

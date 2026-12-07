@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChatEcht – Ist das wirklich dein Kontakt? | WhatsApp-Betrug erkennen</title>
-<meta name="description" content="Kommt die Nachricht wirklich von Freunden oder Familie – per SMS, WhatsApp, Signal oder Telegram? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<title>ChatEcht: Ist das wirklich dein Kontakt? | WhatsApp Betrug erkennen</title>
+<meta name="description" content="Is that message really from your friends or family? Check SMS, WhatsApp, Signal or Telegram messages for scam phrases, or compare a WhatsApp chat's writing style. Free, in your browser, nothing uploaded.">
 <link rel="canonical" href="https://chatecht.de/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChatEcht">
 <meta property="og:url" content="https://chatecht.de/">
-<meta property="og:title" content="ChatEcht – Ist das wirklich dein Kontakt?">
-<meta property="og:description" content="Kommt die Nachricht wirklich von Freunden oder Familie? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<meta property="og:title" content="ChatEcht: Is it really them?">
+<meta property="og:description" content="Check a suspicious message from friends or family for scam phrases, or compare a WhatsApp chat's writing style. Free, in your browser, nothing uploaded.">
 <meta property="og:image" content="https://chatecht.de/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ChatEcht – Ist das wirklich dein Kontakt? Schreibstil und Betrugsmaschen prüfen, kostenlos im Browser.">
-<meta property="og:locale" content="de_DE">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:alt" content="ChatEcht: Everyone writes with a fingerprint. Is it really them? Check for free, in your browser, nothing uploaded.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ChatEcht – Ist das wirklich dein Kontakt?">
-<meta name="twitter:description" content="Kommt die Nachricht wirklich von deinem Kontakt? ChatEcht prüft Schreibstil und typische Betrugsmaschen – kostenlos, im Browser, ohne Upload.">
+<meta name="twitter:title" content="ChatEcht: Is it really them?">
+<meta name="twitter:description" content="Check a suspicious message from friends or family for scam phrases, or compare a WhatsApp chat's writing style. Free, in your browser, nothing uploaded.">
 <meta name="twitter:image" content="https://chatecht.de/og-image.png">
 <!-- No external fonts or CDNs: nothing is loaded from third parties (GDPR). -->
 <style>
@@ -31,6 +31,17 @@
    scam messages warp it and break it apart. Ink-blue hero, cool paper below.
    Type: a bookish serif (Charter / New York, preinstalled) for headlines, system sans for text. */
 :root{color-scheme:light dark;
+  --paper:#f4f7fa;--card:#ffffff;--ink:#10233a;
+  --mute:#4b5d6e;--line:#d8e1ea;--sub:#e9eff5;
+  --teal:#0b6b74;--on-teal:#ffffff;
+  --red:#b0123f;--claret:var(--red);--amber:#9a5000;--hot:#d6123f;
+  /* hero is always ink */
+  --h-bg:#10233a;--h-ink:#eef4f8;--h-mute:#aebfcf;--h-line:#2b4560;--h-teal:#6fd6cf;--h-red:#ff5c7c;--h-amber:#ffb35c;
+  --serif:Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style","Sitka Text",Cambria,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--sub:#182a3c;--teal:#5fd0c8;--on-teal:#05201f;--red:#ff6b8a;--amber:#ffb35c;--hot:#ff4d6d} } }
+@supports (color: light-dark(#000,#fff)) { :root{color-scheme:light dark;
   --paper:light-dark(#f4f7fa,#0c1520);--card:light-dark(#ffffff,#132131);--ink:light-dark(#10233a,#e9f0f6);
   --mute:light-dark(#4b5d6e,#a3b4c4);--line:light-dark(#d8e1ea,#24384c);--sub:light-dark(#e9eff5,#182a3c);
   --teal:light-dark(#0b6b74,#5fd0c8);--on-teal:light-dark(#ffffff,#05201f);
@@ -38,7 +49,7 @@
   /* hero is always ink */
   --h-bg:#10233a;--h-ink:#eef4f8;--h-mute:#aebfcf;--h-line:#2b4560;--h-teal:#6fd6cf;--h-red:#ff5c7c;--h-amber:#ffb35c;
   --serif:Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style","Sitka Text",Cambria,Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif} }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -88,7 +99,7 @@ a{color:var(--teal)}
 .seg button{border:0;background:none;color:var(--h-mute);padding:0 16px;border-radius:8px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--h-ink);color:var(--h-bg)}
 .fpfoot{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.linkish{background:none;border:0;color:var(--h-teal);text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 6px}
+.linkish{background:none;border:0;color:var(--h-teal);text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 6px;min-height:44px}
 .cap{color:var(--h-mute);font-size:14px;text-align:center;max-width:36ch}
 
 /* live message check */
@@ -114,7 +125,7 @@ a{color:var(--teal)}
 .conf .meter i.on{background:var(--h-teal)}
 .conf p{font-size:14px;color:var(--h-mute)}
 .hl{position:relative;border:1px solid var(--h-line);border-radius:12px;background:#0b1a2c}
-.hl:focus-within{border-color:var(--h-teal)}
+.hl:focus-within{border-color:var(--h-teal);box-shadow:0 0 0 3px var(--h-teal)}
 .hl-back,.hl textarea{font:17px/1.55 var(--sans);padding:14px 16px;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal}
 .hl-back{position:absolute;inset:0;color:transparent;overflow:hidden;pointer-events:none;border-radius:12px}
 .hl-back mark{color:transparent;border-radius:4px;padding:0}
@@ -208,11 +219,14 @@ details.ev .body h4{font-size:17px;margin-top:14px}
 details.ev .body h4:first-child{margin-top:0}
 details.ev .body h4+.small{margin-top:-6px}
 .strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
-.strip span{height:34px;border-radius:4px}
-.strip span.r{box-shadow:inset 0 0 0 2.5px var(--hot);background-image:linear-gradient(color-mix(in srgb,var(--hot) 30%,transparent),color-mix(in srgb,var(--hot) 30%,transparent))}
+.strip span{height:34px;border-radius:4px;position:relative;overflow:hidden}
+.strip span::before,.legend i::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--teal);opacity:var(--a,0)}
+.strip span.r,.legend i.rec{outline:2.5px solid var(--hot);outline-offset:-2.5px}
+.strip span.r::after,.legend i.rec::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--hot);opacity:.3}
 .axis{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--mute);margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;position:relative;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:right;color:var(--mute);font-weight:600;font-size:13px}
 th:first-child{text-align:left}
@@ -237,12 +251,19 @@ td.chg{color:var(--amber);font-weight:800}
 .next a{color:var(--teal);font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-self:start;text-underline-offset:3px}
 .sample{justify-self:start;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;min-height:44px;padding:0 16px;border-radius:10px}
 .sample:hover{border-color:var(--teal)}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--h-mute)}
+.exs button{border:1px solid var(--h-line);background:transparent;color:var(--h-ink);min-height:44px;padding:0 14px;border-radius:999px;font-weight:600}
+.exs button:hover{border-color:var(--h-teal)}
+.famtoast{font-size:14px;color:var(--mute)}.famtoast:empty{display:none}
+.qacts .famtoast{color:var(--h-mute);align-self:center}
+.famrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0}
+.footlink{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;font:inherit;cursor:pointer}
 .qacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .qacts button{border:1px solid var(--h-line);background:transparent;color:var(--h-ink);padding:0 14px;font-weight:600}
 .toast{color:var(--teal);font-weight:600;font-size:14px}
 footer{border-top:1px solid var(--line);padding-block:24px 48px;font-size:15px;color:var(--mute);margin-top:56px;display:grid;gap:8px}
 footer nav{display:flex;gap:6px 20px;flex-wrap:wrap}
-footer a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+footer a{color:var(--ink);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 footer p{max-width:70ch}
 </style>
 </head>
@@ -255,8 +276,8 @@ footer p{max-width:70ch}
       <span id="brand">ChatEcht</span>
     </a>
     <div class="lang" role="group" aria-label="Language / Sprache">
-      <button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
-      <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false" aria-label="DE, Deutsch">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="EN, English">EN</button>
     </div>
   </header>
 
@@ -264,13 +285,16 @@ footer p{max-width:70ch}
     <div class="stage">
       <div class="lead">
         <h1 data-t="heroTitle">Everyone writes with a fingerprint.</h1>
-        <p class="lede" data-t="lede">Scammers can copy a name and photo – not how your friends and family write.</p>
+        <p class="lede" data-t="lede">Scammers can copy a name and photo, but not how your friends and family write.</p>
         <section class="try" aria-labelledby="tryTitle">
           <h2 id="tryTitle" data-t="tryTitle">Check a suspicious message</h2>
           <p class="help" data-t="tryHelp">Paste a suspicious message from SMS, WhatsApp, Signal or Telegram.</p>
           <div class="hl">
             <div class="hl-back" id="qBack" aria-hidden="true"></div>
             <textarea id="qText" aria-labelledby="tryTitle" spellcheck="false"></textarea>
+          </div>
+          <div class="exs" role="group" aria-labelledby="exTryLbl"><span id="exTryLbl" data-t="exTry">Try an example:</span>
+            <button type="button" data-ex="0" data-t="ex0">New number</button><button type="button" data-ex="1" data-t="ex1">Vote link</button><button type="button" data-ex="2" data-t="ex2">Pairing code</button>
           </div>
           <div class="qcard" id="qCard" hidden>
             <p class="qhead" data-t="qYour">Your result</p>
@@ -280,7 +304,7 @@ footer p{max-width:70ch}
             </div>
             <div class="qres" id="qRes" aria-live="polite"></div>
             <div class="qnext" id="qNext"></div>
-            <p class="qsingle"><b data-t="qSingleT">Single message only.</b> <span data-t="qSingle">Checks phrases, not writing style – for that, export the WhatsApp chat.</span></p>
+            <p class="qsingle"><b data-t="qSingleT">Single message only.</b> <span data-t="qSingle">Only checks for scam phrases. To compare writing style, use a WhatsApp chat export.</span></p>
           </div>
           <a class="whole" href="#check" data-t="toWhole">Or compare a whole WhatsApp chat</a>
         </section>
@@ -291,7 +315,7 @@ footer p{max-width:70ch}
         </ul>
       </div>
 
-      <div class="excard fpbox" aria-labelledby="exLabel">
+      <div class="excard fpbox" role="group" aria-labelledby="exLabel">
         <p class="exlabel" id="exLabel" data-t="exLabel">Interactive example: sample chat</p>
         <svg class="fp draw" id="fpHero" viewBox="0 0 200 220" role="img" aria-labelledby="fpCap"><g class="base"></g><g class="live"></g></svg>
         <div class="readout"><span class="num" id="pvScore">86%</span><span class="lv" id="pvLevel"></span></div>
@@ -312,18 +336,19 @@ footer p{max-width:70ch}
   <h2 id="checkTitle" data-t="checkTitle">Compare a whole WhatsApp chat</h2>
   <p class="lede2" data-t="checkLede">Needs a WhatsApp chat export (without media).</p>
   <div class="tool">
-    <label class="drop" id="drop">
-      <h3 data-t="dropTitle">Choose an exported chat</h3>
+    <div class="drop" id="drop" role="group" aria-labelledby="dropTitle">
+      <h3 id="dropTitle" data-t="dropTitle">Choose an exported chat</h3>
       <ol class="steps">
         <li data-t="st1">In WhatsApp, open the chat and tap the name.</li>
         <li data-t="st2">Tap “Export Chat”, then “Without Media”.</li>
         <li data-t="st3">Save the file and choose it here (.zip or .txt).</li>
       </ol>
-      <span class="btn primary" role="button" tabindex="0" id="pick"><span data-t="choose">Choose file</span></span>
+      <span class="small" data-t="noMedia">Without media means a small file and no photos.</span>
+      <button type="button" class="btn primary" id="pick"><span data-t="choose">Choose file</span></button>
       <span class="small" data-t="dropSmall">Or drag the file here.</span>
       <button type="button" class="sample" id="trySample" data-t="trySample">No export at hand? Try a sample chat</button>
       <input type="file" id="file" accept=".zip,.txt,text/plain,application/zip" hidden>
-    </label>
+    </div>
     <div class="what">
       <h3 data-t="whatTitle">What gets compared</h3>
       <dl>
@@ -369,9 +394,11 @@ footer p{max-width:70ch}
         <div class="next" id="next" hidden></div>
         <div class="acts">
           <button type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M17 8h5M19.5 5.5v5"/></svg><span data-t="share">Ask someone you trust</span></button>
+          <button type="button" class="famBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span data-t="famBtn">Send to friends and family</span></button>
           <button type="button" id="speakBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="speakLbl" data-t="speak">Read aloud</span></button>
         </div>
         <p class="toast" id="shareToast" aria-live="polite"></p>
+        <p class="famtoast" aria-live="polite"></p>
       </div>
       <div class="panel">
         <h3 data-t="breakdown">What stood out</h3>
@@ -394,10 +421,10 @@ footer p{max-width:70ch}
         <p class="small" data-t="todSub">When this person usually writes, and when the new messages came</p>
         <div class="strip" id="strip"></div>
         <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span></div>
-        <div class="legend"><span><i style="background:var(--teal)"></i><span data-t="usual">Usual activity</span></span><span><i style="box-shadow:inset 0 0 0 2.5px var(--hot);background:color-mix(in srgb,var(--hot) 30%,transparent)"></i><span data-t="recent">Recent messages</span></span></div>
+        <div class="legend"><span><i style="--a:1"></i><span data-t="usual">Usual activity</span></span><span><i class="rec"></i><span data-t="recent">Recent messages</span></span></div>
         <h4 data-t="style">Writing style</h4>
         <p class="small" data-t="styleSub">Before and now, side by side</p>
-        <table><thead><tr><th></th><th data-t="before">Before</th><th data-t="now">Now</th></tr></thead><tbody id="cmp"></tbody></table>
+        <table><thead><tr><th><span class="sr" data-t="measure">Measure</span></th><th data-t="before">Before</th><th data-t="now">Now</th></tr></thead><tbody id="cmp"></tbody></table>
         <p class="note" data-t="proto">The browser version compares writing style, times of day and typical scam phrases.</p>
       </div>
     </details>
@@ -408,21 +435,26 @@ footer p{max-width:70ch}
   <nav>
     <a href="tipps/" data-t="fTips">Safety tips</a>
     <a href="faq/" data-t="fFaq">FAQ</a>
-    <a href="karte/" data-t="fCard">Family card</a>
+    <a href="karte/" data-t="fCard">Safety card</a>
     <a href="impressum/" data-t="fImp">Impressum</a>
     <a href="datenschutz/" data-t="fPriv">Datenschutz</a>
     <a href="datenschutz/#de-support" data-t="fSup">Support</a>
   </nav>
+  <p class="famrow"><button type="button" class="famBtn footlink"><span data-t="famBtn">Send to friends and family</span></button><span class="famtoast" aria-live="polite"></span></p>
   <p data-t="fNote">ChatEcht gives probabilities, not certainty. If someone asks for money, call them on the number you already know.</p>
 </footer>
 
-<script src="vendor/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"></script>
+<script defer src="vendor/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"></script>
 <script src="engine.js" integrity="sha384-GsgdUjacUhpwHkjnDLn8y6783m8kFOx2QZ4PuyaP4vmbIquJF09rFmAN5Ikp4RMy"></script>
 <script>
 {
 // Engine lives in /engine.js (frozen, SRI-checked). UI code below uses it through these names.
 const { T, store, t, esc, IOS, AND, MEDIA, MEDIA_IOS, DELETED, EDITED, strip, header, parse, makeMsg, titleFrom, sample, seg, graphemes, isEmoji, top, FW, profile, CATS, f1, SPLIT, TRAVEL, scamScore, assess, quickCheck } = ChatEcht;
 let lang = ChatEcht.lang;
+// English is the default until the visitor picks a language; the choice is kept in cg-lang for every page.
+{ const hl = location.hash==="#de" ? "de" : location.hash==="#en" ? "en" : null; // e.g. the safety card QR codes
+  if(hl){ lang = hl; ChatEcht.setLang(hl); store.set("cg-lang", hl); }
+  else if(!store.get("cg-lang")){ lang = "en"; ChatEcht.setLang("en"); } }
 // UI copy (Phase 1b): overrides on top of the frozen engine strings. Privacy is said once, in the badges and the proof panel.
 Object.assign(T.en,{lede:"Someone who takes over a WhatsApp account can copy the name and the photo, but not the way your friends and family write. ChatEcht compares both, right in your browser.",tryHelp:"Paste a message from friends or family that feels off – from SMS, WhatsApp, Signal or Telegram. Suspicious phrases light up while you type.",qSingle:"This checks known takeover phrases. To compare against this person's own writing fingerprint, export the whole WhatsApp chat.",toWhole:"Or compare a whole WhatsApp chat",vCodeTip:"Tip: agree on a family code word in person. Never send it in a message.",advice:n=>`Before sending money or codes, hear their voice: call ${n} on the number you already know, not in the chat.`,checkLede:"For the real fingerprint, ChatEcht needs a WhatsApp chat export. One export without media is enough.",dropSmall:"Or drag the file here.",fCard:"Family card"});
 Object.assign(T.en,{moreT:"Details for the curious",moreSub:"Time of day and writing style, before and now",trySample:"No export at hand? Try a sample chat",nextT:"Next step",fTips:"Safety tips",fFaq:"FAQ",
@@ -434,13 +466,27 @@ Object.assign(T.en,{moreT:"Details for the curious",moreSub:"Time of day and wri
   nxCheckL:"How to check safely",
   nxNone:"No known takeover phrase found. One message is not enough to be sure.",nxNoneL:"Compare the whole chat"});
 Object.assign(T.de,{moreT:"Details zum Nachprüfen",moreSub:"Uhrzeit und Schreibstil, vorher und jetzt",trySample:"Kein Export zur Hand? Beispiel-Chat ausprobieren",nextT:"Nächster Schritt",fTips:"Sicherheits-Tipps",fFaq:"FAQ",
-  nxPair:"Scanne keinen QR-Code und tippe keinen Kopplungscode ein. Öffne in deinem eigenen WhatsApp Einstellungen → Verknüpfte Geräte und melde unbekannte Geräte ab.",nxPairL:"Was ist „Ghost Pairing“?",
+  nxPair:"Scanne keinen QR Code und tippe keinen Kopplungscode ein. Öffne in deinem eigenen WhatsApp Einstellungen → Verknüpfte Geräte und melde unbekannte Geräte ab.",nxPairL:"Was ist „Ghost Pairing“?",
   nxCode:"Gib nie einen Code weiter, den du per SMS bekommen hast. Damit kann dein Konto übernommen werden. Frag die Person in einem Anruf unter der bekannten Nummer.",
   nxVote:"Öffne den Abstimm-Link nicht und gib dort keinen Code ein. Frag die Person zuerst in einem Anruf unter der bekannten Nummer.",
   nxMoney:"Noch nichts bezahlen. Ruf die Person unter der Nummer an, die du schon kennst, nicht unter der Nummer aus der Nachricht.",
   nxPress:"Lass dir Zeit. Ruf die bekannte Nummer an oder frag etwas, das nur die echte Person weiß.",
   nxCheckL:"So prüfst du sicher",
   nxNone:"Keine bekannte Übernahme-Masche gefunden. Eine einzelne Nachricht reicht nicht, um sicher zu sein.",nxNoneL:"Ganzen Chat vergleichen"});
+// Try-and-share (06 Dec 2026): example messages, "Send to family" (text only, never chat content).
+Object.assign(T.en,{exTry:"Try an example:",ex0:"New number",ex1:"Vote link",ex2:"Pairing code",
+  exMsg:["Hi Mum, this is my new number, my phone broke. Can you transfer 480 euros for me today? I will pay you back tomorrow.","Hey! Could you quickly vote for Klara? It is for a competition: https://vote-klara.top","I just found a photo of you! Look: https://photo-share.top and enter the 8-digit code there"],
+  qPh:"Paste the message here",noMedia:"Without media = small file, no photos.",
+  famBtn:"Send to friends and family",famText:"Before you send money or codes: check the message at chatecht.de. Free, nothing uploaded.",famCopied:"Text copied – paste it into your family chat."});
+Object.assign(T.de,{exTry:"Beispiel ausprobieren:",ex0:"Neue Nummer",ex1:"Abstimm-Link",ex2:"Kopplungscode",
+  exMsg:["Hallo Mama, das ist meine neue Nummer, mein Handy ist kaputt. Kannst du mir heute 480 € überweisen? Ich zahl es dir morgen zurück.","Hey! Kannst du kurz für Klara abstimmen? Ist für einen Wettbewerb: https://abstimmen-klara.top","Ich hab gerade ein Foto von dir gefunden! Schau mal: https://foto-teilen.top und gib dort den 8-stelligen Code ein"],
+  qPh:"Nachricht hier einfügen",noMedia:"Ohne Medien = kleine Datei, keine Fotos.",
+  famBtn:"An Freunde und Familie schicken",famText:"Bevor du Geld oder Codes schickst: Nachricht auf chatecht.de prüfen. Kostenlos, nichts wird hochgeladen.",famCopied:"Text kopiert – füg ihn in euren Familien-Chat ein."});
+// No em dashes in visible UI copy (06 Dec 2026). Category titles stay identical to the engine's, only details change.
+Object.assign(T.en,{lvlT:{low:n=>`Looks like ${n}`,medium:()=>"Slightly unusual, worth a quick check",high:()=>"Unusual pattern: confirm by voice first"},
+  qLvl:{low:"No warning signs found",medium:"Slightly unusual, worth a quick check",high:"Unusual pattern: confirm by voice first"},
+  qNone:"No typical scam phrases found. That doesn't prove the message is genuine. If money or codes are involved, call the person.",
+  cat:T.en.cat.map((c,i)=>i===2?[c[0],"Mentions gift or prepaid cards, a classic scam payment method."]:i===6?[c[0],"Asks you to vote or join a poll via a link. This is a common way accounts get taken over. Don't open it and don't enter any code you receive."]:c)});
 // Next step chosen from which scam categories fired (category found by its title; engine output is unchanged).
 function nextStep(sig, single){
   const names = t("cat").map(c=>c[0]), has = new Set(sig.map(s=>names.indexOf(s.title)).filter(i=>i>=0));
@@ -499,6 +545,70 @@ Object.assign(T.de,{lede:"Betrüger können Name und Foto kopieren – aber nich
   nxMoney:"Noch nicht bezahlen. Ruf die Nummer an, die du schon kennst.",
   nxPress:"Lass dir Zeit. Ruf die bekannte Nummer an.",
   nxNone:"Keine bekannte Masche. Eine Nachricht reicht nicht, um sicher zu sein.",nxNoneL:"Ganzen WhatsApp-Chat vergleichen",checkTitle:"Einen ganzen WhatsApp-Chat vergleichen"});
+// Copy pass v13 (06 Dec 2026): no spaced dashes in visible copy, "safety card" naming, code word without "family".
+Object.assign(T.en,{lede:"Scammers can copy a name and photo, but not how your friends and family write.",
+  qSingle:"Checks phrases, not writing style. For that, export the WhatsApp chat.",
+  pfOffNow:"You're offline, and it still works.",
+  famCopied:"Text copied. Paste it into a chat with friends and family.",
+  dFw:"Uses different everyday words (like “I”, “just”, “so”) than usual. That's a classic sign of a different writer.",
+  qHelp:"No export needed. Checks scam wording only. To compare with how the person usually writes, use a WhatsApp chat export.",
+  demoOkSub:"Same friend, no takeover. Should stay low.",sumDiff:(c,m)=>`The recent messages differ in ${c} ways. Most important: ${m}.`,
+  fCard:"Safety card",vCodePh:"Code word",vCodeAsk:"Ask for your code word."});
+Object.assign(T.de,{lede:"Betrüger können Name und Foto kopieren, aber nicht, wie deine Freunde und Familie schreiben.",
+  tryHelp:"Füg eine verdächtige Nachricht ein, aus SMS, WhatsApp, Signal oder Telegram.",
+  qSingle:"Geprüft werden Formulierungen, nicht der Schreibstil. Dafür den WhatsApp-Chat exportieren.",
+  lvlT:Object.assign({},T.de.lvlT,{medium:()=>"Etwas ungewöhnlich, kurz nachfragen lohnt sich",high:()=>"Ungewöhnliches Muster: bitte kurz anrufen"}),
+  qLvl:Object.assign({},T.de.qLvl,{medium:"Etwas ungewöhnlich, kurz nachfragen lohnt sich",high:"Ungewöhnliches Muster: bitte kurz anrufen"}),
+  dRhythmDown:"Die Nachrichten sind gleichmäßiger lang als sonst, wie nach Skript.",
+  dFw:"Nutzt andere Alltagswörter (wie „ich“, „mal“, „so“) als sonst. Das ist ein klassisches Zeichen für einen anderen Schreiber.",
+  dNew:(e,n)=>`Nutzt ${e}, das hat ${n} bisher nie verwendet.`,
+  dOpen:(w,n)=>`Beginnt mit „${w}“, so beginnt ${n} normalerweise nicht.`,
+  cat:T.de.cat.map((c,i)=>i===2?[c[0],"Erwähnt Gutschein- oder Prepaid-Karten, eine typische Betrugsmasche."]:i===6?[c[0],"Bittet dich, über einen Link abzustimmen. So werden oft Konten übernommen. Öffne den Link nicht und gib keinen Code ein, den du bekommst."]:c),
+  qNone:"Keine typischen Betrugsformulierungen gefunden. Das beweist nicht, dass die Nachricht echt ist. Geht es um Geld oder Codes, ruf die Person an.",
+  todSub:"Wann die Person sonst schreibt und wann die neuen Nachrichten kamen",
+  splitD:"Es geht um etwas Gemeinsames (Essen, Karten, Reise), ohne Zeitdruck, Ausrede oder Code. Solche Geldfragen sind meist echt und zählen weniger.",
+  pfOffNow:"Du bist offline, und es funktioniert trotzdem.",
+  famCopied:"Text kopiert. Füg ihn in einen Chat mit Freunden und Familie ein.",
+  qHelp:"Kein Export nötig. Prüft nur typische Betrugsformulierungen. Für den Vergleich mit dem üblichen Schreibstil exportiere den WhatsApp-Chat.",
+  demoOkSub:"Derselbe Freund, keine Übernahme. Sollte niedrig bleiben.",sumDiff:(c,m)=>`Die neuen Nachrichten weichen in ${c} Punkten ab. Am wichtigsten: ${m}.`,
+  fCard:"Sicherheitskarte",vCodePh:"Codewort",vCodeAsk:"Frag nach eurem Codewort.",
+  famText:"Bevor du Geld oder Codes schickst: Nachricht auf https://chatecht.de/de/ prüfen. Kostenlos, nichts wird hochgeladen."});
+// Plain language pass (06 Dec 2026): shorter sentences, no dashes, German compounds without hyphens where spelling allows.
+Object.assign(T.en,{noMedia:"Without media means a small file and no photos.",
+  qSingle:"Only checks for scam phrases. To compare writing style, use a WhatsApp chat export.",
+  qNone:"No typical scam phrases found. That doesn't prove it's real. If money or codes are involved, call the person.",
+  dFw:"Uses different small words (like “I”, “just”, “so”) than usual. Someone else may be writing.",
+  none:"none",
+  exMsg:["Hi Mum, this is my new number, my phone broke. Can you transfer 480 euros for me today? I will pay you back tomorrow.","Hey! Could you quickly vote for Klara? It is for a competition: https://voteklara.top","I just found a photo of you! Look: https://photoshare.top and enter the 8 digit code there"],
+  cat:[["Asks for money","Asks you to send or transfer money."],["Payment details","Contains an IBAN or names a payment service."],["Gift cards","Mentions gift or prepaid cards, a typical way scammers get paid."],["Asks for a code","Asks for a verification code. Never share these."],["Urgency","Pressures you to act fast."],["Excuse story","A typical excuse: new number, broken phone, locked account, can't call."],["Voting link","Asks you to vote via a link. Accounts often get taken over this way. Don't open it and don't enter any code."],["Device pairing (“ghost pairing”)","Asks you to open a photo link, scan a QR code or enter a pairing code. That would let a stranger read and send your messages. Never do it. Check Settings → Linked devices."]]});
+Object.assign(T.de,{noMedia:"Ohne Medien heißt: kleine Datei, keine Fotos.",
+  qSingle:"Prüft nur auf Betrugssätze. Für den Vergleich des Schreibstils exportiere den Chat aus WhatsApp.",
+  qNone:"Keine typischen Betrugssätze gefunden. Das beweist nicht, dass sie echt ist. Geht es um Geld oder Codes, ruf die Person an.",
+  dFw:"Nutzt andere kleine Wörter (wie „ich“, „mal“, „so“) als sonst. Vielleicht schreibt jemand anderes.",
+  dOpen:(w,n)=>`Beginnt mit „${String(w).split("”, “").join("“, „")}“. So beginnt ${n} sonst nicht.`,
+  none:"keine",
+  proto:"Die Browserversion vergleicht Schreibstil, Uhrzeiten und typische Betrugssätze.",
+  lvlD:Object.assign({},T.de.lvlD,{high:"Deutliche Unterschiede im Stil oder dringende Bitten um Geld oder Codes."}),
+  rows:T.de.rows.map((r,i)=>i===2?"Lieblingsemojis":r),
+  sRhythm:"Rhythmus der Nachrichtenlänge verändert",sEmoRh:"Rhythmus der Emojis verändert",sEmo:"Emojis anders als sonst",
+  eNone:"Keine Nachrichten aus WhatsApp gefunden. Exportiere mit „Chat exportieren → Ohne Medien“.",
+  eZipLib:"Die Datei lässt sich gerade nicht öffnen. Lade die Seite neu oder exportiere den Chat als .txt.",
+  qTitle:"Schnellcheck: eine Nachricht einfügen",
+  qHelp:"Kein Export nötig. Prüft nur typische Betrugssätze. Für den Vergleich des Schreibstils exportiere den Chat aus WhatsApp.",
+  fpCap:"Beispielchat (Lukas). Wechsle zwischen Normal und Übernommen.",exLabel:"Interaktives Beispiel: Beispielchat",
+  checkTitle:"Einen ganzen Chat aus WhatsApp vergleichen",checkLede:"Dafür brauchst du einen Export aus WhatsApp (ohne Medien).",
+  toWhole:"Oder einen ganzen Chat aus WhatsApp vergleichen",nxNoneL:"Ganzen Chat aus WhatsApp vergleichen",
+  w1d:"Länge, Emojis, Großbuchstaben, Satzzeichen, erste Wörter.",w3d:"Geld, IBAN, Gutscheinkarten, Codes, Zeitdruck, Abstimmlinks.",
+  pfLockOn:"Netzwerksperre geprüft: Diese Seite kann nichts senden.",
+  shareMsg:(n,p,why)=>`Ergebnis von ChatEcht: Die letzten Nachrichten von ${n} wirken ungewöhnlich (${p} %). ${why ? "Hauptgründe: "+why+". " : ""}Bevor ich Geld oder Codes schicke: Hilfst du mir beim Prüfen? Lass uns ${n} unter der bekannten Nummer anrufen.`,
+  trySample:"Kein Export zur Hand? Beispielchat ausprobieren",fTips:"Sicherheitstipps",
+  nxCode:"Gib nie einen Code aus einer SMS weiter. Ruf die bekannte Nummer an.",
+  ex1:"Abstimmlink",
+  exMsg:["Hallo Mama, das ist meine neue Nummer, mein Handy ist kaputt. Kannst du mir heute 480 € überweisen? Ich zahl es dir morgen zurück.","Hey! Kannst du kurz für Klara abstimmen? Ist für einen Wettbewerb: https://klaravote.top","Ich hab gerade ein Foto von dir gefunden! Schau mal: https://fototeilen.top und gib dort den achtstelligen Code ein"],
+  cat:[["Bittet um Geld","Bittet dich, Geld zu schicken oder zu überweisen."],["Zahlungsdaten","Enthält eine IBAN oder nennt einen Zahlungsdienst."],["Gutscheinkarten","Erwähnt Gutscheinkarten oder Prepaidkarten, eine typische Betrugsmasche."],["Fragt nach einem Code","Fragt nach einem Bestätigungscode. Gib so etwas nie weiter."],["Zeitdruck","Setzt dich unter Druck, schnell zu handeln."],["Typische Ausrede","Eine typische Ausrede: neue Nummer, Handy kaputt, Konto gesperrt, kann nicht telefonieren."],["Abstimmlink","Bittet dich, über einen Link abzustimmen. So werden oft Konten übernommen. Öffne den Link nicht und gib keinen Code ein."],["Gerätekopplung („Ghost Pairing“)","Bittet dich, einen Fotolink zu öffnen, einen QR Code zu scannen oder einen Kopplungscode einzugeben. Dann könnte ein Fremder deine Nachrichten lesen und in deinem Namen schreiben. Mach das nie. Prüfe Einstellungen → Verknüpfte Geräte."]]});
+// Bug fixes (06 Dec 2026): confirmed "me" hint, phone number feedback.
+Object.assign(T.en,{meIs:n=>`“${n}” is you. `,vPhoneErr:"Please enter a phone number.",measure:"Measure"});
+Object.assign(T.de,{meIs:n=>`„${n}“ bist du. `,vPhoneErr:"Bitte gib eine Telefonnummer ein.",measure:"Merkmal"});
 const $ = id => document.getElementById(id);
 const reduced = ()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function countTo(el, val, suffix){ if(reduced()){ el.textContent = val+suffix; return; } const t0=performance.now(), d=900; const step=now=>{ const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); el.textContent=Math.round(val*e)+suffix; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
@@ -557,9 +667,9 @@ function renderQuick(){
   $("qNum").textContent = Math.round(r.score*100)+"%"; $("qNum").style.color = HCOL[lvl];
   $("qLv").textContent = t("qLvl")[lvl]; $("qLv").style.color = HCOL[lvl];
   box.innerHTML = (r.sig.length
-    ? r.sig.map(s=>`<div class="tag"><i style="background:${s.sev<.35?"var(--h-amber)":"var(--h-red)"}"></i><span><b>${esc(s.title)}</b> – ${esc(s.detail)}</span></div>`).join("")
+    ? r.sig.map(s=>`<div class="tag"><i style="background:${s.sev<.35?"var(--h-amber)":"var(--h-red)"}"></i><span><b>${esc(s.title)}:</b> ${esc(s.detail)}</span></div>`).join("")
     : `<div class="tag"><i style="background:var(--h-teal)"></i><span>${esc(t("qNone"))}</span></div>`)
-    + (r.sig.length ? `<div class="qacts"><button type="button" id="qShare">${esc(t("share"))}</button></div>` : "");
+    + `<div class="qacts">${r.sig.length ? `<button type="button" id="qShare">${esc(t("share"))}</button>` : ""}<button type="button" class="famBtn">${esc(t("famBtn"))}</button><span class="famtoast" aria-live="polite"></span></div>`;
   $("qNext").innerHTML = nextHTML(nextStep(r.sig, true));
   lastQ = r;
 }
@@ -589,7 +699,7 @@ function renderPicker(){
   $("chips").innerHTML = chat.people.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${p===current}" ${sameName(p,me)?"disabled":""}>${esc(p)} <span class="me">${sameName(p,me)?"("+esc(t("you"))+")":"· "+chat.counts[p]}</span></button>`).join("");
   const other = chat.people.find(p=>p!==current && !sameName(p,me));
   $("meHint").innerHTML = me && chat.people.some(p=>sameName(p,me))
-    ? `${esc(t("meHint")(me))}<button type="button" id="meClear">${esc(t("meClear"))}</button>`
+    ? `${esc(t("meIs")(me))}<button type="button" id="meClear">${esc(t("meClear"))}</button>`
     : other ? `${esc(t("meHint")(other))}<button type="button" id="meSet" data-n="${esc(other)}">${esc(t("meYes"))}</button>` : "";
 }
 function run(){
@@ -616,7 +726,7 @@ function renderVerify(a){
     : `<p style="margin:0">${esc(t("vCallHint")(a.name))}</p><div class="row"><input id="vPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(t("vPhone"))}" aria-label="${esc(t("vPhone"))}"><button type="button" id="vSavePhone">${esc(t("vSave"))}</button></div>`;
   const codeHtml = code ? `<div class="row" style="align-items:center"><span>🔑 ${esc(t("vCodeAsk"))}</span><button type="button" class="linkbtn" id="vToggle">${esc(showCode?code:t("vShow"))}</button></div>`
     : `<p style="margin:0">${esc(t("vCodeTip"))}</p><div class="row"><input id="vCode" type="password" autocomplete="off" placeholder="${esc(t("vCodePh"))}" aria-label="${esc(t("vCodePh"))}"><button type="button" id="vSaveCode">${esc(t("vSave"))}</button></div>`;
-  box.innerHTML = `<h3 style="margin:0">${esc(t("vTitle"))}</h3>${call}<div style="display:grid;gap:6px"><span>${esc(t("vNote"))}</span><em>„${esc(t("vNoteMsg"))}“</em><button type="button" class="linkbtn" id="vCopyMsg">${esc(t("vCopy"))}</button></div><ul><li>${esc(t("vAsk"))}</li></ul>${codeHtml}<p class="small">${esc(t("vStore"))}</p>`;
+  box.innerHTML = `<h3 style="margin:0">${esc(t("vTitle"))}</h3>${call}<div style="display:grid;gap:6px"><span>${esc(t("vNote"))}</span><em>${lang==="de"?"„":"“"}${esc(t("vNoteMsg"))}${lang==="de"?"“":"”"}</em><button type="button" class="linkbtn" id="vCopyMsg">${esc(t("vCopy"))}</button></div><ul><li>${esc(t("vAsk"))}</li></ul>${codeHtml}<p class="small">${esc(t("vStore"))}</p>`;
 }
 function render(a){
   const lvl = lvlOf(a.score), col = colOf(lvl);
@@ -636,8 +746,8 @@ function render(a){
   $("signals").innerHTML = a.sig.length ? a.sig.map(s=>`<div class="sig"><div class="row1"><b><i style="background:${dot[s.cat]}"></i>${esc(s.title)}</b><div class="bar" aria-hidden="true"><i style="background:${dot[s.cat]}" data-w="${sevW(s.sev)}"></i></div></div><p>${esc(s.detail)}</p></div>`).join("") : `<p class="ok">${esc(t("match")(a.name))}</p>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$("signals").querySelectorAll(".bar i").forEach(b=>b.style.width=(+b.dataset.w*100)+"%")));
   const peak = Math.max(...a.hist,1);
-  $("strip").innerHTML = a.hist.map((c,h)=>`<span class="${a.recHours.includes(h)?"r":""}" style="background-color:color-mix(in srgb,var(--teal) ${Math.round(10+90*c/peak)}%,transparent)" title="${String(h).padStart(2,"0")}:00 · ${c}"></span>`).join("");
-  const pct = v=>Math.round(v*100)+"%", keys=(o,n)=>Object.keys(o).slice(0,n).join(" ")||"–";
+  $("strip").innerHTML = a.hist.map((c,h)=>`<span class="${a.recHours.includes(h)?"r":""}" style="--a:${((10+90*c/peak)/100).toFixed(2)}" title="${String(h).padStart(2,"0")}:00 · ${c}"></span>`).join("");
+  const pct = v=>Math.round(v*100)+"%", keys=(o,n)=>Object.keys(o).slice(0,n).join(" ")||t("none");
   const ch = (b,r,fl)=>Math.abs(b-r)/Math.max(b,fl)>=.5, R=a.R, B=a.B;
   const rows = [[B.wpm.toFixed(1),R.wpm.toFixed(1),ch(B.wpm,R.wpm,3)],[B.epm.toFixed(1),R.epm.toFixed(1),ch(B.epm,R.epm,.3)],
     [keys(B.emojis,3),keys(R.emojis,3),Object.keys(R.emojis).length&&Object.keys(R.emojis).every(e=>!(e in B.emojis))],
@@ -649,6 +759,7 @@ function render(a){
 }
 function applyLang(){
   document.documentElement.lang = lang;
+  document.title = lang==="de" ? "ChatEcht: Ist das wirklich dein Kontakt? | WhatsApp Betrug erkennen" : "ChatEcht: Is it really them? | Spot WhatsApp scams";
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v; });
   $("brand").textContent = t("brand");
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
@@ -665,6 +776,7 @@ async function readFile(file){
     let text;
     const head = new Uint8Array(await file.slice(0,4).arrayBuffer());
     if(head[0]===0x50 && head[1]===0x4B){
+      if(!window.JSZip && document.readyState==="loading") await new Promise(r=>document.addEventListener("DOMContentLoaded",r,{once:true})); // ZIP library loads in the background (defer)
       if(!window.JSZip) throw new Error(t("eZipLib"));
       const zip = await JSZip.loadAsync(file);
       const files = Object.values(zip.files).filter(f=>!f.dir && /\.txt$/i.test(f.name) && !f.name.startsWith("__MACOSX/"));
@@ -678,7 +790,7 @@ async function readFile(file){
 
 // ---------- Events ----------
 const input = $("file"), drop = $("drop");
-$("pick").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } });
+$("pick").addEventListener("click", ()=>input.click());
 input.addEventListener("change", ()=>{ if(input.files[0]) readFile(input.files[0]); input.value=""; });
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove("over"); }));
@@ -709,7 +821,7 @@ $("meHint").addEventListener("click", e=>{
 $("verify").addEventListener("click", e=>{
   if(!lastA) return;
   const id = e.target.id;
-  if(id==="vSavePhone"){ const v=$("vPhone").value.trim(); if(v.replace(/[^\d+]/g,"").length<5) return; const p=phones(); p[normName(lastA.name)]=v; store.set("cg-phones",JSON.stringify(p)); }
+  if(id==="vSavePhone"){ const el=$("vPhone"), v=el.value.trim(); if(v.replace(/[^\d+]/g,"").length<5){ el.setCustomValidity(t("vPhoneErr")); el.reportValidity(); el.addEventListener("input",()=>el.setCustomValidity(""),{once:true}); return; } const p=phones(); p[normName(lastA.name)]=v; store.set("cg-phones",JSON.stringify(p)); }
   else if(id==="vChange"){ const p=phones(); delete p[normName(lastA.name)]; store.set("cg-phones",JSON.stringify(p)); }
   else if(id==="vSaveCode"){ const v=$("vCode").value.trim(); if(!v) return; store.set("cg-code",v); }
   else if(id==="vToggle"){ showCode=!showCode; }
@@ -719,7 +831,7 @@ $("verify").addEventListener("click", e=>{
 });
 $("qText").addEventListener("input", ()=>{ startCheck(); renderQuick(); });
 $("qText").addEventListener("scroll", ()=>{ $("qBack").scrollTop=$("qText").scrollTop; });
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click", ()=>{ lang=b.dataset.lang; ChatEcht.setLang(lang); store.set("cg-lang",lang); applyLang(); }));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click", ()=>{ if(/^#(de|en)\b/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search); lang=b.dataset.lang; ChatEcht.setLang(lang); store.set("cg-lang",lang); applyLang(); }));
 // ---------- Ask someone you trust (Web Share, text only, never the chat) ----------
 let lastReport = null;
 async function shareText(text){
@@ -762,6 +874,13 @@ addEventListener("load", ()=>{
   renderProof();
 });
 addEventListener("online", renderProof); addEventListener("offline", renderProof);
+document.querySelectorAll(".exs button").forEach(b=>b.addEventListener("click", ()=>{ const q=$("qText"); q.value=t("exMsg")[+b.dataset.ex]; startCheck(); renderQuick(); q.focus({preventScroll:true}); }));
+document.addEventListener("click", async e=>{
+  const b=e.target.closest(".famBtn"); if(!b) return;
+  const toast=b.parentElement.querySelector(".famtoast")||b.closest(".panel,footer")?.querySelector(".famtoast"), text=t("famText");
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(err){ if(err && err.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); if(toast) toast.textContent=t("famCopied"); }catch{ if(toast) toast.textContent=text; }
+});
 
 $("wipeBtn").addEventListener("click", async ()=>{
   ["cg-lang","cg-me","cg-phones","cg-code"].forEach(k=>store.set(k,null));

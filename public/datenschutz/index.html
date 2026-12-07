@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datenschutz – ChatEcht</title>
+<title>Datenschutz | ChatEcht</title>
 <meta name="description" content="Datenschutzerklärung von ChatEcht: Chats werden nur im Browser geprüft, nichts wird hochgeladen, keine Cookies, kein Tracking.">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://chatecht.de/datenschutz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -12,11 +13,18 @@
 <meta name="theme-color" content="#10233a">
 <style>
   /* Same ink-blue system as the home page. System fonts only. */
-  :root { color-scheme: light dark;
+  :root{ color-scheme: light dark;
+    --paper: #f4f7fa; --card: #ffffff; --ink: #10233a;
+    --mute: #4b5d6e; --line: #d8e1ea; --teal: #0b6b74; --on-teal: #ffffff;
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--teal:#5fd0c8;--on-teal:#05201f} } }
+@supports (color: light-dark(#000,#fff)) { :root{ color-scheme: light dark;
     --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
     --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
     --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
-    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--teal); text-underline-offset: 3px; }
@@ -44,8 +52,8 @@
   .foot { border-top: 1px solid var(--line); margin-top: 8px; }
   .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
   .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
-  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
-  [data-lang] { display: none; }
+  .foot a { color: var(--ink); min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-lang], .foot nav[data-lang] { display: none; }
   body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
   body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
 </style>
@@ -54,45 +62,45 @@
 <header class="bar"><div class="in">
   <a class="home" href="/">← ChatEcht</a>
   <div class="lang" role="group" aria-label="Sprache / Language">
-    <button type="button" data-set="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-    <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-set="de" aria-pressed="true" aria-label="DE, Deutsch">DE</button>
+    <button type="button" data-set="en" aria-pressed="false" aria-label="EN, English">EN</button>
   </div>
 </div></header>
 <main>
-  <h1 class="sr">ChatEcht – Datenschutz / Privacy</h1>
+  <h1 class="sr">Datenschutz / Privacy</h1>
 
   <!-- ===================== DEUTSCH ===================== -->
   <section data-lang="de">
-    <nav><a href="#de-datenschutz">Datenschutz</a> · <a href="#de-impressum">Impressum</a> · <a href="#de-support">Support</a></nav>
+    <nav aria-label="Auf dieser Seite"><a href="#de-datenschutz">Datenschutz</a> · <a href="#de-impressum">Impressum</a> · <a href="#de-support">Support</a></nav>
 
     <h2 id="de-datenschutz">Datenschutzerklärung</h2>
     <p class="muted">Stand: 06.12.2026</p>
 
     <h3>Kurz gesagt</h3>
-    <p>ChatEcht prüft Chats und Nachrichten ausschließlich <strong>in deinem Browser</strong>. Nichts wird hochgeladen. Wir haben kein Konto-System, setzen keine Cookies und nutzen keine Analyse- oder Werbe-Tools.</p>
+    <p>ChatEcht prüft Chats und Nachrichten ausschließlich <strong>in deinem Browser</strong>. Nichts wird hochgeladen. Wir haben kein Kontosystem, setzen keine Cookies und nutzen keine Analyse- oder Werbetools.</p>
 
     <h3>1. Verantwortlicher</h3>
-    <div class="card"><p>Caner Hayta<br>Biebricher Allee 185<br>65203 Wiesbaden, Deutschland<br>E-Mail: <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a><br>Telefon: <a href="tel:+4915292624021">+49 152 92624021</a></p></div>
+    <div class="card"><p>Betreiber- und Kontaktdaten stehen auf der <a href="https://chatecht.de/" rel="noopener noreferrer">Live-Website</a>.</p></div>
 
-    <h3>2. Hosting und Server-Logs</h3>
-    <p>Diese Website wird über Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Workers) ausgeliefert. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser-Informationen), um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <h3>2. Hosting und Serverprotokolle</h3>
+    <p>Diese Website wird über Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Workers) ausgeliefert. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browserinformationen), um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten die Datenverarbeitungsbedingungen von Cloudflare. Mehr dazu: <a href="https://www.cloudflare.com/de-de/privacypolicy/">cloudflare.com/privacypolicy</a>.</p>
 
-    <h3>3. Chat-Prüfung im Browser</h3>
-    <p>Wenn du einen WhatsApp-Chat-Export („Ohne Medien“, als .txt oder .zip) auswählst oder eine Nachricht einfügst, wird der Inhalt nur in deinem Browser ausgewertet (Schreibstil, Uhrzeiten, typische Betrugsformulierungen). Die Inhalte werden <strong>nicht</strong> an uns, an Cloudflare oder an andere übertragen und nicht gespeichert. Schließt du die Seite, sind sie weg.</p>
+    <h3>3. Chatprüfung im Browser</h3>
+    <p>Wenn du einen Chat aus WhatsAppexport („Ohne Medien“, als .txt oder .zip) auswählst oder eine Nachricht einfügst, wird der Inhalt nur in deinem Browser ausgewertet (Schreibstil, Uhrzeiten, typische Betrugsformulierungen). Die Inhalte werden <strong>nicht</strong> an uns, an Cloudflare oder an andere übertragen und nicht gespeichert. Schließt du die Seite, sind sie weg.</p>
     <p>Chats enthalten auch Nachrichten anderer Personen. Prüfe deshalb nur Chats, an denen du selbst beteiligt bist, und nur für deine eigenen Zwecke.</p>
 
     <h3>4. Lokal gespeicherte Einstellungen</h3>
-    <p>Im lokalen Speicher deines Browsers (localStorage) werden nur gespeichert: deine Spracheinstellung, dein eigener Anzeigename (falls du „Das bin ich“ wählst) sowie – nur wenn du sie selbst einträgst – Telefonnummern für „Direkt anrufen“ und euer Familien-Codewort. Diese Daten bleiben auf deinem Gerät, werden nicht übertragen und lassen sich über die Browser-Einstellungen löschen.</p>
+    <p>Im lokalen Speicher deines Browsers (localStorage) werden nur gespeichert: deine Spracheinstellung, dein eigener Anzeigename (falls du „Das bin ich“ wählst) sowie, nur wenn du sie selbst einträgst, Telefonnummern für „Direkt anrufen“ und euer Codewort. Diese Daten bleiben auf deinem Gerät, werden nicht übertragen und lassen sich über die Browsereinstellungen löschen.</p>
 
-    <h3>4a. Offline-Modus, Teilen und Vorlesen</h3>
-    <p>Damit ChatEcht auch ohne Internet funktioniert, speichert dein Browser die Dateien dieser Website (Seiten, Bilder, JSZip) im Offline-Speicher deines Geräts (Service Worker / Cache Storage). Darin liegen keine Chats.</p>
-    <p>Teilst du auf Android einen Chat-Export über das Teilen-Menü an die installierte ChatEcht-App, legt dein Browser die Datei kurz in diesem Offline-Speicher ab, die Seite liest sie ein und löscht sie sofort wieder. Sie verlässt dein Gerät nicht.</p>
-    <p>„Vertrauensperson fragen“ öffnet das Teilen-Menü deines Geräts mit einem kurzen Text (Name des Kontakts, Prozentwert, Hauptgründe) – nie mit dem Chat selbst. Ob und an wen du ihn sendest, entscheidest du. „Vorlesen“ nutzt nur Stimmen, die auf deinem Gerät installiert sind.</p>
-    <p>Mit „Meine Daten auf diesem Gerät löschen“ auf der Startseite entfernst du alle lokal gespeicherten Einstellungen und den Offline-Speicher.</p>
+    <h3>4a. Offlinemodus, Teilen und Vorlesen</h3>
+    <p>Damit ChatEcht auch ohne Internet funktioniert, speichert dein Browser die Dateien dieser Website (Seiten, Bilder, JSZip) im Offlinespeicher deines Geräts (Service Worker / Cache Storage). Darin liegen keine Chats.</p>
+    <p>Teilst du auf Android einen Chatexport über das Menü „Teilen“ an die installierte App von ChatEcht, legt dein Browser die Datei kurz in diesem Offlinespeicher ab, die Seite liest sie ein und löscht sie sofort wieder. Sie verlässt dein Gerät nicht.</p>
+    <p>„Vertrauensperson fragen“ öffnet das Menü „Teilen“ deines Geräts mit einem kurzen Text (Name des Kontakts, Prozentwert, Hauptgründe), nie mit dem Chat selbst. Ob und an wen du ihn sendest, entscheidest du. „Vorlesen“ nutzt nur Stimmen, die auf deinem Gerät installiert sind.</p>
+    <p>Mit „Meine Daten auf diesem Gerät löschen“ auf der Startseite entfernst du alle lokal gespeicherten Einstellungen und den Offlinespeicher.</p>
 
     <h3>5. Keine Cookies, kein Tracking</h3>
-    <p>Wir setzen keine Cookies und nutzen keine Analyse-, Werbe- oder Tracking-Dienste. Eine technische Sicherheitsregel (Content Security Policy mit „connect-src ‚none‘“) verbietet den Seiten zusätzlich, überhaupt Daten zu senden. Schriften und Skripte werden nicht von Drittanbietern geladen; die einzige Zusatzbibliothek (JSZip zum Öffnen von .zip-Dateien) liegt auf unserem eigenen Server.</p>
+    <p>Wir setzen keine Cookies und nutzen keine Analyse-, Werbe- oder Trackingdienste. Eine technische Sicherheitsregel (Content Security Policy mit „connect-src ‚none‘“) verbietet den Seiten zusätzlich, überhaupt Daten zu senden. Schriften und Skripte werden nicht von Drittanbietern geladen; die einzige Zusatzbibliothek (JSZip zum Öffnen von Dateien im ZIP Format) liegt auf unserem eigenen Server.</p>
 
     <h3>5a. Links zu anderen Websites</h3>
     <p>ChatEcht bindet keine fremden Inhalte ein. Klickst du auf einen Link zu einer anderen Website, verlässt du chatecht.de; ab dann gelten die Datenschutzbestimmungen dieser Website. Dein Browser übermittelt dabei nicht, von welcher Seite du kommst (Referrer-Policy „no-referrer“).</p>
@@ -101,28 +109,28 @@
     <p>Wenn du uns schreibst, verwenden wir deine E-Mail-Adresse und Nachricht nur, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO), und löschen sie, wenn sie nicht mehr benötigt werden.</p>
 
     <h3>7. Deine Rechte</h3>
-    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO). Da Chat-Inhalte nie bei uns ankommen, liegen uns in der Regel keine Daten über dich vor.</p>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO). Da Chatinhalte nie bei uns ankommen, liegen uns in der Regel keine Daten über dich vor.</p>
 
     <h2 id="de-impressum">Impressum</h2>
     <p>Die Anbieterkennzeichnung nach § 5 DDG findest du im <a href="../impressum/">Impressum</a>.</p>
 
     <h2 id="de-support">Support</h2>
-    <p>Fragen oder Probleme? Schreib an <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a> oder ruf an: <a href="tel:+4915292624021">+49 152 92624021</a>.</p>
+    <p>Support-Kontaktdaten stehen auf der <a href="https://chatecht.de/" rel="noopener noreferrer">Live-Website</a>.</p>
     <p class="muted">Hinweis: ChatEcht liefert Wahrscheinlichkeiten, keine Gewissheit. Ruf bei Geldforderungen die Person immer unter ihrer bekannten Nummer an.</p>
   </section>
 
   <!-- ===================== ENGLISH ===================== -->
   <section data-lang="en">
-    <nav><a href="#en-privacy">Privacy</a> · <a href="#en-imprint">Imprint</a> · <a href="#en-support">Support</a></nav>
+    <nav aria-label="On this page"><a href="#en-privacy">Privacy</a> · <a href="#en-imprint">Imprint</a> · <a href="#en-support">Support</a></nav>
 
     <h2 id="en-privacy">Privacy Policy</h2>
-    <p class="muted">Last updated: 2026-12-06</p>
+    <p class="muted">Last updated: 6 December 2026</p>
 
     <h3>In short</h3>
     <p>ChatEcht checks chats and messages only <strong>in your browser</strong>. Nothing is uploaded. There are no accounts, no cookies, and no analytics or advertising tools.</p>
 
     <h3>1. Controller</h3>
-    <div class="card"><p>Caner Hayta<br>Biebricher Allee 185<br>65203 Wiesbaden, Germany<br>Email: <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a><br>Phone: <a href="tel:+4915292624021">+49 152 92624021</a></p></div>
+    <div class="card"><p>Operator and contact details are available on the <a href="https://chatecht.de/" rel="noopener noreferrer">live website</a>.</p></div>
 
     <h3>2. Hosting and server logs</h3>
     <p>This website is delivered via Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Workers). When you visit, Cloudflare processes technically necessary data (e.g. IP address, time, page requested, browser information) to deliver the site and protect it from attacks. The legal basis is our legitimate interest in a secure, working website (Art. 6(1)(f) GDPR).</p>
@@ -133,12 +141,12 @@
     <p>Chats also contain messages from other people. Only check chats you are part of, and only for your own purposes.</p>
 
     <h3>4. Settings stored in your browser</h3>
-    <p>Your browser's local storage (localStorage) keeps only: your language choice, your own display name (if you tap "This is me"), and — only if you enter them — phone numbers for "call directly" and your family code word. This stays on your device, is never transmitted, and can be cleared in your browser settings.</p>
+    <p>Your browser's local storage (localStorage) keeps only: your language choice, your own display name (if you tap "This is me") and, only if you enter them, phone numbers for "call directly" and your code word. This stays on your device, is never transmitted, and can be cleared in your browser settings.</p>
 
     <h3>4a. Offline mode, sharing and read aloud</h3>
     <p>So that ChatEcht works without internet, your browser stores this website's files (pages, images, JSZip) in your device's offline storage (service worker / Cache Storage). No chats are stored there.</p>
     <p>If you share a chat export on Android to the installed ChatEcht app, your browser places the file briefly in this offline storage; the page reads it and deletes it immediately. It never leaves your device.</p>
-    <p>"Ask someone you trust" opens your device's share menu with a short text (contact name, percentage, main reasons) – never the chat itself. You decide whether and to whom you send it. "Read aloud" only uses voices installed on your device.</p>
+    <p>"Ask someone you trust" opens your device's share menu with a short text (contact name, percentage, main reasons), never the chat itself. You decide whether and to whom you send it. "Read aloud" only uses voices installed on your device.</p>
     <p>"Delete my data on this device" on the home page removes all locally stored settings and the offline storage.</p>
 
     <h3>5. No cookies, no tracking</h3>
@@ -151,34 +159,37 @@
     <p>If you email us, we use your address and message only to reply (Art. 6(1)(f) GDPR) and delete them when no longer needed.</p>
 
     <h3>7. Your rights</h3>
-    <p>You have the right of access, rectification, erasure, restriction, data portability and objection (Art. 15–21 GDPR), and the right to lodge a complaint with a data protection authority (Art. 77 GDPR). Because chat content never reaches us, we generally hold no data about you.</p>
+    <p>You have the right of access, rectification, erasure, restriction, data portability and objection (Art. 15 to 21 GDPR), and the right to lodge a complaint with a data protection authority (Art. 77 GDPR). Because chat content never reaches us, we generally hold no data about you.</p>
 
     <h2 id="en-imprint">Imprint</h2>
     <p>The legal notice under § 5 DDG is on the <a href="../impressum/#en-imprint">Imprint</a> page.</p>
 
     <h2 id="en-support">Support</h2>
-    <p>Questions or problems? Email <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a> or call <a href="tel:+4915292624021">+49 152 92624021</a>.</p>
+    <p>Support contact details are available on the <a href="https://chatecht.de/" rel="noopener noreferrer">live website</a>.</p>
     <p class="muted">Note: ChatEcht gives probabilities, not certainty. If someone asks for money, always call them on the number you already know.</p>
   </section>
 </main>
 <footer class="foot"><div class="in">
-  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheits-Tipps</a><a href="/faq/">FAQ</a><a href="/karte/">Familienkarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
-  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Family card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheitstipps</a><a href="/faq/">FAQ</a><a href="/karte/">Sicherheitskarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Safety card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
 </div></footer>
 <script>
   const buttons = document.querySelectorAll('.lang button');
   function setLang(lang) {
     document.body.className = lang;
     document.documentElement.lang = lang;
+    document.title = lang === 'de' ? 'Datenschutz | ChatEcht' : 'Privacy | ChatEcht';
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem('cg-lang', lang); } catch {}
   }
-  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  buttons.forEach(b => b.addEventListener('click', () => { if (/^#(de|en)\b/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); setLang(b.dataset.set); }));
   let saved = null; try { saved = localStorage.getItem('cg-lang'); } catch {}
   const wanted = location.hash.startsWith('#en') ? 'en'
     : location.hash.startsWith('#de') ? 'de'
-    : saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+    : saved || 'en';
   setLang(wanted);
+  // Offline: save the site on this device after the first visit to any page (same service worker as the start page).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
 </html>

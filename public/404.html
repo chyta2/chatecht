@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden | ChatEcht</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10233a">
+<style>
+  :root{ color-scheme: light dark;
+    --paper: #f4f7fa; --card: #ffffff; --ink: #10233a;
+    --mute: #4b5d6e; --line: #d8e1ea; --teal: #0b6b74; --on-teal: #ffffff;
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--teal:#5fd0c8;--on-teal:#05201f} } }
+@supports (color: light-dark(#000,#fff)) { :root{ color-scheme: light dark;
+    --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
+    --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .bar { background: var(--h-bg); color: var(--h-ink); }
+  .bar .in { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bar .home { color: var(--h-ink); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .bar :focus-visible { outline-color: var(--h-teal); }
+  /* one language switch for every page: DE | EN */
+  .lang { display: flex; gap: 2px; border: 1px solid var(--h-line); border-radius: 10px; padding: 2px; }
+  .lang button, .lang a { border: 0; background: none; color: var(--h-mute); padding: 0 16px; min-height: 44px; min-width: 52px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .lang button[aria-pressed="true"] { background: var(--h-ink); color: var(--h-bg); }
+  .lang a:hover, .lang button:hover { color: var(--h-ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+  h2 { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; margin: 1.8em 0 .4em; }
+  section > h2:first-of-type, section > nav + h2 { margin-top: .9em; }
+  h3 { font-size: 1.05rem; margin: 1.6em 0 .2em; }
+  p { max-width: 68ch; }
+  .muted { color: var(--mute); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; max-width: 68ch; }
+  .card p { margin: .3em 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section > nav { display: flex; gap: 4px 18px; flex-wrap: wrap; padding-top: 10px; }
+  section > nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot { border-top: 1px solid var(--line); margin-top: 8px; }
+  .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
+  .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
+  .foot a { color: var(--ink); min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-lang] { display: none; }
+  body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
+  body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; display: grid; align-content: center; gap: 14px; padding-top: 40px; padding-bottom: 60px; }
+  h1 { font-family: var(--serif); font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; }
+  .en { color: var(--mute); }
+  .btn { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; background: var(--teal); color: var(--on-teal); padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 8px; }
+  .fp { width: 84px; height: auto; color: var(--teal); opacity: .9; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="/">← ChatEcht</a>
+</div></header>
+<main>
+  <svg class="fp" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 50c-4-5-6-11-6-18a18 18 0 0 1 36 0c0 4-1 8-3 11"/><path d="M26 54c-3-6-4-14-4-22a10 10 0 0 1 20 0c0 9-2 15-5 20"/><path d="M32 56V32" stroke-dasharray="4 5"/></svg>
+  <h1>Diese Seite gibt es nicht.</h1>
+  <p class="en" lang="en">This page doesn't exist.</p>
+  <p>Vielleicht hat sich die Adresse geändert. Auf der Startseite kannst du eine Nachricht oder einen ganzen Chat prüfen.</p>
+  <a class="btn" href="/">Zur Startseite / Home</a>
+</main>
+<footer class="foot"><div class="in">
+  <nav aria-label="Weitere Seiten / More pages" style="display:flex"><a href="/tipps/">Sicherheitstipps / Safety tips</a><a href="/faq/">FAQ</a><a href="/karte/">Sicherheitskarte / Safety card</a></nav>
+</div></footer>
+</body>
+</html>

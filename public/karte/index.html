@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Familienkarte zum Ausdrucken: Betrug per SMS und Messenger erkennen – ChatEcht</title>
-<meta name="description" content="Kostenlose Sicherheitskarte für Freunde und Familie (DE + EN) zum Ausdrucken: fünf Regeln gegen Betrug per SMS, WhatsApp, Signal und Telegram, mit Platz für euer Codewort und bekannte Nummern.">
+<title>Sicherheitskarte zum Ausdrucken | ChatEcht</title>
+<meta name="description" content="Free printable safety card for friends and family, in English and German: five rules against scams by SMS, WhatsApp, Signal and Telegram, with space for your code word and known numbers.">
 <link rel="canonical" href="https://chatecht.de/karte/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,16 +13,25 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ChatEcht">
 <meta property="og:url" content="https://chatecht.de/karte/">
-<meta property="og:title" content="Familienkarte: Bevor du Geld oder Codes schickst">
-<meta property="og:description" content="Fünf Regeln gegen Betrug per SMS, WhatsApp, Signal und Telegram zum Ausdrucken, auf Deutsch und Englisch.">
+<meta property="og:title" content="Safety card: before you send money or codes">
+<meta property="og:description" content="Five rules against scams by SMS, WhatsApp, Signal and Telegram. Print it or share it, in English and German.">
 <meta property="og:image" content="https://chatecht.de/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
 <!-- No JavaScript on this page. Both languages are shown; each prints on its own A4 page. -->
 <style>
-  :root { color-scheme: light dark;
+  :root{ color-scheme: light dark;
+    --paper: #f4f7fa; --card: #ffffff; --ink: #10233a;
+    --mute: #4b5d6e; --line: #d8e1ea; --teal: #0b6b74; --on-teal: #ffffff;
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--teal:#5fd0c8;--on-teal:#05201f} } }
+@supports (color: light-dark(#000,#fff)) { :root{ color-scheme: light dark;
     --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
     --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
     --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
-    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--teal); text-underline-offset: 3px; }
@@ -50,98 +59,162 @@
   .foot { border-top: 1px solid var(--line); margin-top: 8px; }
   .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
   .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
-  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
-  [data-lang] { display: none; }
+  .foot a { color: var(--ink); min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-lang], .foot nav[data-lang] { display: none; }
   body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
   body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
   [lang] { display: revert; }
   .lead { max-width: 760px; margin: 0 auto; padding: 20px 20px 4px; }
   .lead h1 { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; margin: .2em 0 .3em; }
   .lead p { color: var(--mute); margin: .3em 0; }
-  .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; margin: 18px 0 26px; }
-  .kicker { color: var(--teal); font-weight: 700; font-size: .92rem; margin: 0; }
-  .sheet h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); margin: .2em 0 .3em; }
-  .intro { color: var(--mute); margin: 0 0 .6em; }
-  .rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: 12px; }
-  .rules li { counter-increment: r; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 12px; align-items: start; }
-  .rules li::before { content: counter(r); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--h-bg); color: var(--h-ink); font-family: var(--serif); font-weight: 700; }
-  .rules b { display: block; }
-  .fill-in { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .fill-in p { margin: .8em 0 .2em; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 22px 22px; margin: 18px 0 26px; overflow: hidden; }
+  .head { background: var(--h-bg); color: var(--h-ink); margin: 0 -22px 18px; padding: 18px 22px 16px; border-bottom: 4px solid var(--h-teal); }
+  .kicker { color: var(--h-teal); font-weight: 700; font-size: .92rem; margin: 0; }
+  .sheet h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.12; margin: .15em 0 0; color: var(--h-ink); }
+  .intro { color: var(--mute); margin: 0 0 14px; font-size: 1.02rem; }
+  .rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: 14px; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; align-items: start; }
+  .rules li::before { content: counter(r); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+  .rules b { display: block; font-size: 1.04rem; }
+  .bottom { display: grid; gap: 18px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (min-width: 560px) { .bottom { grid-template-columns: minmax(0,1fr) 150px; align-items: start; } }
+  .fill-in p { margin: .2em 0; }
+  .fill-in p + .line + p { margin-top: .9em; }
   .small { color: var(--mute); font-size: .88rem; font-weight: 400; }
-  .line { height: 34px; border-bottom: 1.5px solid var(--mute); }
-  .qrrow { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 16px; align-items: center; margin-top: 22px; }
-  .qr { width: 96px; height: 96px; background: #fff; border-radius: 8px; }
-  .qrrow p { margin: 0; }
+  .line { height: 32px; border-bottom: 1.5px solid var(--mute); }
+  .qrbox { border: 2px solid var(--ink); border-radius: 12px; padding: 10px; display: grid; justify-items: center; gap: 4px; text-align: center; background: var(--card); }
+  .qr { width: 112px; height: 112px; background: #fff; border-radius: 6px; display: block; }
+  .qrlabel { margin: 2px 0 0; font-weight: 700; }
+  .qrtext { margin: 0; font-size: .86rem; color: var(--mute); }
   .hint { font-size: .92rem; color: var(--mute); }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  .acts button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--teal); background: var(--teal); color: var(--on-teal); cursor: pointer; }
+  .acts .toast { flex-basis: 100%; margin: 0; color: var(--mute); font-size: .92rem; }
+  .acts .toast:empty { display: none; }
+  /* Screen and print: only the card in the chosen language. Print fits one A4 page. */
+  body.de #en, body.en #de { display: none !important; }
   @media print {
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4; margin: 10mm; }
     :root { color-scheme: light; }
-    body { background: #fff; color: #10233a; font-size: 11.5pt; line-height: 1.45; }
+    .screen, .bar, .lead, .foot { display: none !important; }
+    body { background: #fff; color: #10233a; font-size: 12pt; line-height: 1.34; }
+    main { max-width: none; padding: 0; margin: 0; }
+    .sheet { border: 0; border-radius: 0; margin: 0; padding: 0; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    /* No reliance on printed backgrounds: the band becomes white with an ink rule, so nothing disappears if a browser skips backgrounds. */
+    .head { background: #fff; color: #10233a; margin: 0 0 4mm; padding: 0 0 3mm; border-bottom: 1.2mm solid #0b6b74; }
+    .kicker { color: #0b6b74; font-size: 11pt; }
+    .sheet h2 { color: #10233a; font-size: 22pt; }
+    .intro { color: #4b5d6e; margin-bottom: 4mm; font-size: 12pt; }
     .rules { gap: 3mm; }
-    .line { height: 9mm; }
-    .fill-in { margin-top: 5mm; padding-top: 3mm; }
-    .qrrow { margin-top: 6mm; break-inside: avoid; }
-    .sheet h2 { font-size: 22pt; }
-    .bar, .lead, .foot { display: none !important; }
-    main { max-width: none; padding: 0; }
-    .sheet { border: 2px solid #10233a; border-radius: 0; margin: 0; padding: 9mm 10mm; break-after: page; page-break-after: always; background: #fff; }
-    .sheet:last-of-type { break-after: auto; page-break-after: auto; }
-    .rules li::before { background: #10233a; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .kicker { color: #0b6b74; }
-    .intro, .small { color: #4b5d6e; }
-    .line { border-color: #10233a; }
-    .qr { width: 30mm; height: 30mm; }
-    .qrrow { grid-template-columns: 30mm 1fr; }
+    .rules li { grid-template-columns: 9.5mm minmax(0,1fr); gap: 3.5mm; }
+    .rules li::before { width: 8.5mm; height: 8.5mm; border: 0.5mm solid #10233a; color: #10233a; font-size: 12pt; }
+    .rules b { font-size: 13pt; }
+    .bottom { grid-template-columns: minmax(0,1fr) 48mm; gap: 7mm; margin-top: 6mm; padding-top: 5mm; border-top: 0.3mm solid #10233a; }
+    .small { color: #4b5d6e; font-size: 10.5pt; }
+    .line { height: 9mm; border-color: #10233a; }
+    .qrbox { border: 0.5mm solid #10233a; border-radius: 2mm; padding: 2mm; background: #fff; break-inside: avoid; }
+    .qr { width: 36mm; height: 36mm; }
+    .qrtext { font-size: 10pt; color: #4b5d6e; }
   }
 </style>
 </head>
-<body>
+<body class="en">
 <header class="bar"><div class="in">
   <a class="home" href="/">← ChatEcht</a>
-  <nav class="lang" aria-label="Sprache / Language"><a href="#de" hreflang="de" aria-label="Deutsch">DE</a><a href="#en" hreflang="en" aria-label="English">EN</a></nav>
+  <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set="de" aria-pressed="false" aria-label="DE, Deutsch">DE</button><button type="button" data-set="en" aria-pressed="true" aria-label="EN, English">EN</button></div>
 </div></header>
-<div class="lead">
-  <h1>Familienkarte <span class="small" lang="en">/ Family card</span></h1>
-  <p>2 A4-Seiten (Deutsch, Englisch) – drucken mit Strg/⌘ + P oder „Teilen“ → „Drucken“.</p>
-  <p lang="en">2 A4 pages (German, English) – print with Ctrl/⌘ + P or “Share” → “Print”.</p>
-</div>
 <main>
+<div class="lead">
+  <h1 data-lang="de">Sicherheitskarte</h1>
+  <h1 data-lang="en">Safety card</h1>
+  <p data-lang="de">Druckt diese Karte auf ein Blatt A4: Strg/⌘ + P oder „Teilen“ → „Drucken“. Für Englisch oben auf EN tippen.</p>
+  <p data-lang="en">Prints this card on one A4 page: Ctrl/⌘ + P or “Share” → “Print”. For German, tap DE at the top.</p>
+</div>
   <article class="sheet" id="de" lang="de" aria-labelledby="t-de">
-    <p class="kicker">ChatEcht · Familienkarte</p>
+    <header class="head">
+    <p class="kicker">ChatEcht · Sicherheitskarte</p>
     <h2 id="t-de">Bevor du Geld oder Codes schickst</h2>
-    <p class="intro">Für Kühlschrank oder Familiengruppe. Für SMS und jeden Messenger – auch bei bekannten Namen.</p>
-    <ol class="rules"><li><span><b>Erst kurz innehalten.</b> Echte Freunde und Familie können fünf Minuten warten. Zeitdruck ist das häufigste Zeichen für Betrug.</span></li><li><span><b>Unter der bekannten Nummer anrufen.</b> Nicht die neue Nummer aus der Nachricht. Ein echter Anruf klärt fast alles.</span></li><li><span><b>Nach dem Codewort fragen.</b> Kein Codewort? Stopp – ruf die Nummer an, die du schon kennst.</span></li><li><span><b>Niemals Codes aus einer SMS weitergeben.</b> Auch nicht an Freunde oder Familie. Mit diesen Codes werden Konten übernommen.</span></li><li><span><b>Keine QR-Codes scannen, keine Kopplungscodes eingeben.</b> Wenn jemand darum bittet: Nein. Ab und zu prüfen: WhatsApp → Einstellungen → Verknüpfte Geräte.</span></li></ol>
-    <div class="fill-in">
-      <p><b>Unser Codewort</b> <span class="small">(nur hier aufschreiben, nie per Nachricht schicken)</span></p>
-      <div class="line" aria-hidden="true"></div>
-      <p><b>Diese Nummern sind echt</b></p>
-      <div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div>
+    </header>
+    <p class="intro">Für Kühlschrank oder Gruppenchat. Gilt für SMS und jeden Messenger.</p>
+    <ol class="rules"><li><span><b>Erst kurz innehalten.</b> Echte Freunde und Familie können warten. Zeitdruck ist ein typisches Betrugszeichen.</span></li><li><span><b>Unter der bekannten Nummer anrufen.</b> Nicht die neue Nummer aus der Nachricht.</span></li><li><span><b>Nach dem Codewort fragen.</b> Kein Codewort? Stopp. Ruf die bekannte Nummer an.</span></li><li><span><b>Codes aus SMS nie weitergeben.</b> Auch nicht an Freunde oder Familie.</span></li><li><span><b>Keine QR Codes scannen, keine Kopplungscodes eingeben.</b> Ab und zu prüfen: WhatsApp → Einstellungen → Verknüpfte Geräte.</span></li></ol>
+    <div class="bottom">
+      <div class="fill-in">
+        <p class="screen hint">Nach dem Ausdrucken von Hand ausfüllen.</p>
+        <p><b>Unser Codewort</b> <span class="small">(nur auf Papier, nie per Nachricht)</span></p>
+        <div class="line" aria-hidden="true"></div>
+        <p><b>Diese Nummern sind echt</b></p>
+        <div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div>
+      </div>
+      <div class="qrbox">
+        <svg role="img" aria-label="QR Code: https://chatecht.de/#de" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" class="qr"><path fill="#fff" d="M0 0h31v31h-31z"/><path stroke="#10233a" d="M3 3.5h7m1 0h1m1 0h2m1 0h2m3 0h7m-25 1h1m5 0h1m2 0h2m3 0h1m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h5m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h5m1 0h1m3 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-13 1h1m1 0h1m1 0h1m-17 1h1m1 0h1m3 0h2m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m-24 1h1m3 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m4 0h2m1 0h1m2 0h2m2 0h3m3 0h2m1 0h1m-25 1h4m4 0h2m1 0h2m1 0h1m6 0h1m-20 1h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-23 1h1m1 0h1m2 0h3m5 0h2m1 0h2m3 0h2m-25 1h3m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m2 0h2m1 0h1m-22 1h3m2 0h1m5 0h2m1 0h1m1 0h3m-22 1h2m1 0h2m1 0h7m2 0h6m2 0h1m-16 1h2m2 0h1m3 0h1m3 0h1m3 0h1m-25 1h7m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m1 0h2m2 0h2m3 0h1m2 0h2m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h6m3 0h1m-25 1h1m1 0h3m1 0h1m8 0h1m1 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h3m1 0h2m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-21 1h7m1 0h7m1 0h3m2 0h1m2 0h1"/></svg>
+
+        <p class="qrlabel">Scannen und prüfen</p>
+        <p class="qrtext">Unsicher? Nachricht kostenlos prüfen auf <b>chatecht.de</b>.</p>
+      </div>
     </div>
-    <div class="qrrow">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr" role="img" aria-label="QR-Code: https://chatecht.de"><path stroke="#10233a" d="M2 2.5h7m2 0h1m1 0h4m3 0h7m-25 1h1m5 0h1m1 0h2m2 0h2m4 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h3m2 0h1m2 0h1m-16 1h1m1 0h4m1 0h6m1 0h1m1 0h2m1 0h2m1 0h1m-24 1h3m2 0h1m2 0h5m1 0h2m3 0h5m-24 1h1m2 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-25 1h1m1 0h2m3 0h3m2 0h1m3 0h3m2 0h4m-25 1h3m1 0h4m2 0h2m1 0h2m1 0h1m1 0h2m4 0h1m-25 1h5m2 0h3m1 0h1m1 0h4m3 0h1m2 0h1m-24 1h3m3 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h5m-25 1h1m2 0h3m2 0h3m1 0h1m2 0h5m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h3m1 0h1m3 0h7m1 0h2m-16 1h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m-24 1h7m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m2 0h2m3 0h1m2 0h1m-24 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h11m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h3m5 0h5m-25 1h1m5 0h1m1 0h2m8 0h3m1 0h3m-25 1h7m2 0h2m2 0h1m2 0h3m2 0h1m2 0h1"/></svg>
-      <p>Unsicher bei einer Nachricht? Prüfe sie kostenlos auf <b>chatecht.de</b>. Nichts wird hochgeladen.</p>
-    </div>
+    <div class="acts screen" data-l="de"><button type="button" data-act="share">Sicherheitskarte teilen</button><p class="toast" aria-live="polite"></p></div>
   </article>
   <article class="sheet" id="en" lang="en" aria-labelledby="t-en">
-    <p class="kicker">ChatEcht · Family card</p>
+    <header class="head">
+    <p class="kicker">ChatEcht · Safety card</p>
     <h2 id="t-en">Before you send money or codes</h2>
-    <p class="intro">For the fridge or the family group. For SMS and every messenger – even from familiar names.</p>
-    <ol class="rules"><li><span><b>Pause first.</b> Real friends and family can wait five minutes. Pressure is the most common sign of a scam.</span></li><li><span><b>Call the number you already know.</b> Not the new number from the message. A real call clears up almost everything.</span></li><li><span><b>Ask for the code word.</b> No code word? Stop and call the number you already know.</span></li><li><span><b>Never forward codes from a text message.</b> Not even to friends or family. These codes are how accounts get taken over.</span></li><li><span><b>Don't scan QR codes or enter pairing codes.</b> If someone asks you to: no. Check now and then: WhatsApp → Settings → Linked devices.</span></li></ol>
-    <div class="fill-in">
-      <p><b>Our code word</b> <span class="small">(write it only here, never send it in a message)</span></p>
-      <div class="line" aria-hidden="true"></div>
-      <p><b>These numbers are real</b></p>
-      <div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div>
+    </header>
+    <p class="intro">For the fridge or your group chat. Applies to SMS and every messenger.</p>
+    <ol class="rules"><li><span><b>Pause first.</b> Real friends and family can wait. Pressure is a classic scam sign.</span></li><li><span><b>Call the number you already know.</b> Not the new number from the message.</span></li><li><span><b>Ask for the code word.</b> No code word? Stop and call the number you know.</span></li><li><span><b>Never pass on SMS codes.</b> Not even to friends or family.</span></li><li><span><b>Don't scan QR codes or enter pairing codes.</b> Check now and then: WhatsApp → Settings → Linked devices.</span></li></ol>
+    <div class="bottom">
+      <div class="fill-in">
+        <p class="screen hint">Write by hand after printing.</p>
+        <p><b>Our code word</b> <span class="small">(only on paper, never in a message)</span></p>
+        <div class="line" aria-hidden="true"></div>
+        <p><b>These numbers are real</b></p>
+        <div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div><div class="line" aria-hidden="true"></div>
+      </div>
+      <div class="qrbox">
+        <svg role="img" aria-label="QR code: https://chatecht.de/#en" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" class="qr"><path fill="#fff" d="M0 0h31v31h-31z"/><path stroke="#10233a" d="M3 3.5h7m5 0h1m1 0h2m2 0h7m-25 1h1m5 0h1m1 0h1m2 0h5m2 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m3 0h3m2 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-12 1h4m-17 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h4m5 0h1m2 0h1m-24 1h2m1 0h3m1 0h6m3 0h3m5 0h1m-25 1h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h3m-23 1h1m2 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m3 0h1m-20 1h3m1 0h1m1 0h1m2 0h6m2 0h1m1 0h2m-24 1h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1m-25 1h1m4 0h3m1 0h1m3 0h2m3 0h2m2 0h3m-24 1h1m1 0h2m2 0h1m3 0h1m1 0h2m5 0h1m2 0h1m-24 1h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h6m-14 1h6m1 0h2m3 0h2m1 0h2m-25 1h7m3 0h3m2 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m3 0h1m1 0h3m1 0h1m3 0h2m2 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h6m1 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m7 0h4m-23 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h3m2 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-24 1h7m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h2"/></svg>
+
+        <p class="qrlabel">Scan to check</p>
+        <p class="qrtext">Unsure? Check a message for free at <b>chatecht.de</b>.</p>
+      </div>
     </div>
-    <div class="qrrow">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr" role="img" aria-label="QR-Code: https://chatecht.de"><path stroke="#10233a" d="M2 2.5h7m2 0h1m1 0h4m3 0h7m-25 1h1m5 0h1m1 0h2m2 0h2m4 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h3m2 0h1m2 0h1m-16 1h1m1 0h4m1 0h6m1 0h1m1 0h2m1 0h2m1 0h1m-24 1h3m2 0h1m2 0h5m1 0h2m3 0h5m-24 1h1m2 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-25 1h1m1 0h2m3 0h3m2 0h1m3 0h3m2 0h4m-25 1h3m1 0h4m2 0h2m1 0h2m1 0h1m1 0h2m4 0h1m-25 1h5m2 0h3m1 0h1m1 0h4m3 0h1m2 0h1m-24 1h3m3 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h5m-25 1h1m2 0h3m2 0h3m1 0h1m2 0h5m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h3m1 0h1m3 0h7m1 0h2m-16 1h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m-24 1h7m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m2 0h2m3 0h1m2 0h1m-24 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h11m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h3m5 0h5m-25 1h1m5 0h1m1 0h2m8 0h3m1 0h3m-25 1h7m2 0h2m2 0h1m2 0h3m2 0h1m2 0h1"/></svg>
-      <p>Unsure about a message? Check it for free at <b>chatecht.de</b>. Nothing is uploaded.</p>
-    </div>
+    <div class="acts screen" data-l="en"><button type="button" data-act="share">Share safety card</button><p class="toast" aria-live="polite"></p></div>
   </article>
 </main>
 <footer class="foot"><div class="in">
-  <nav aria-label="Weitere Seiten / More pages" style="display:flex"><a href="/">Startseite / Home</a><a href="/tipps/">Sicherheits-Tipps / Safety tips</a><a href="/faq/">FAQ</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz / Privacy</a></nav>
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheitstipps</a><a href="/faq/">FAQ</a><a href="/karte/">Sicherheitskarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Safety card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
 </div></footer>
+<script>
+  // Language: the visitor's choice (cg-lang) is shared with every page; #de / #en links override it. English is the default.
+  const langBtns = document.querySelectorAll('.lang button');
+  function setLang(l) {
+    document.body.className = l; document.documentElement.lang = l;
+    document.title = l === 'de' ? 'Sicherheitskarte zum Ausdrucken | ChatEcht' : 'Printable safety card | ChatEcht';
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    try { localStorage.setItem('cg-lang', l); } catch {}
+  }
+  langBtns.forEach(b => b.addEventListener('click', () => { if (/^#(de|en)\b/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); setLang(b.dataset.set); }));
+  let savedLang = null; try { savedLang = localStorage.getItem('cg-lang'); } catch {}
+  setLang(location.hash === '#de' ? 'de' : location.hash === '#en' ? 'en' : savedLang || 'en');
+  // Screen only: one Share button. Native share sheet (it has its own Copy); without one, copy rule + links. Nothing is sent by this page.
+  const TXT = {
+    de: 'Unsere Regel für Freunde und Familie: Fragt jemand per SMS oder Messenger nach Geld oder Codes, erst unter der bekannten Nummer anrufen. Kein Codewort? Stopp. Codes aus SMS nie weitergeben.\nNachricht prüfen: https://chatecht.de/de/',
+    en: 'Our rule for friends and family: if anyone asks for money or codes by SMS or messenger, call the number you already know first. No code word? Stop. Never pass on SMS codes.\nCheck a message: https://chatecht.de/'
+  };
+  const MSG = { de: { link: 'Kopiert: Regel und Links. Füg sie in euren Gruppenchat ein.' }, en: { link: 'Copied: rule and links. Paste them into your group chat.' } };
+  document.querySelectorAll('.acts[data-l]').forEach(row => {
+    const l = row.dataset.l, toast = row.querySelector('.toast');
+    row.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      {
+        const url = l === 'de' ? 'https://chatecht.de/de/karte/' : 'https://chatecht.de/karte/#en'; // German link gets a German chat preview; both open the card in the sender's language
+        try { if (navigator.share) { await navigator.share({ title: l === 'en' ? 'Safety card' : 'Sicherheitskarte', text: TXT[l], url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(TXT[l] + '\n' + url); toast.textContent = MSG[l].link; } catch { toast.textContent = TXT[l] + ' ' + url; }
+      }
+    });
+  });
+  // Offline: save the site on this device after the first visit to any page (same service worker as the start page).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
 </body>
 </html>

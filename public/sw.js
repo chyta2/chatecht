@@ -1,9 +1,9 @@
 // ChatEcht service worker: makes the site work offline and receives WhatsApp
 // exports shared from the Android share menu. It never sends chat data anywhere:
 // a shared file is kept in this phone's cache only until the page has read it.
-const CACHE = "chatecht-v9";
+const CACHE = "chatecht-v29";
 const SHARE = "chatecht-share";
-const FILES = ["/", "/tipps/", "/faq/", "/karte/", "/datenschutz/", "/impressum/", "/vendor/jszip.min.js", "/engine.js", "/favicon.svg",
+const FILES = ["/", "/tipps/", "/faq/", "/karte/", "/datenschutz/", "/impressum/", "/de/", "/de/karte/", "/vendor/jszip.min.js", "/engine.js", "/favicon.svg",
   "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => {
@@ -33,5 +33,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(fetch(e.request).then(res => {
     if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("/"))));
+  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r
+    // Offline and not saved: send page visits to the start page (its links are relative, so it must load at "/"), fail everything else.
+    || (e.request.mode === "navigate" ? Response.redirect("/", 302) : Response.error()))));
 });

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impressum – ChatEcht</title>
+<title>Impressum | ChatEcht</title>
 <meta name="description" content="Impressum von ChatEcht (Angaben gemäß § 5 DDG).">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://chatecht.de/impressum/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,11 +13,18 @@
 <meta name="theme-color" content="#10233a">
 <style>
   /* Same ink-blue system as the home page. System fonts only. */
-  :root { color-scheme: light dark;
+  :root{ color-scheme: light dark;
+    --paper: #f4f7fa; --card: #ffffff; --ink: #10233a;
+    --mute: #4b5d6e; --line: #d8e1ea; --teal: #0b6b74; --on-teal: #ffffff;
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--teal:#5fd0c8;--on-teal:#05201f} } }
+@supports (color: light-dark(#000,#fff)) { :root{ color-scheme: light dark;
     --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
     --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
     --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
-    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--teal); text-underline-offset: 3px; }
@@ -44,8 +52,8 @@
   .foot { border-top: 1px solid var(--line); margin-top: 8px; }
   .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
   .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
-  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
-  [data-lang] { display: none; }
+  .foot a { color: var(--ink); min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-lang], .foot nav[data-lang] { display: none; }
   body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
   body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
 </style>
@@ -54,25 +62,24 @@
 <header class="bar"><div class="in">
   <a class="home" href="/">← ChatEcht</a>
   <div class="lang" role="group" aria-label="Sprache / Language">
-    <button type="button" data-set="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-    <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-set="de" aria-pressed="true" aria-label="DE, Deutsch">DE</button>
+    <button type="button" data-set="en" aria-pressed="false" aria-label="EN, English">EN</button>
   </div>
 </div></header>
 <main>
-  <h1 class="sr">ChatEcht – Impressum / Imprint</h1>
+  <h1 class="sr">Impressum / Imprint</h1>
   <section data-lang="de">
     <h2 id="de-impressum">Impressum</h2>
     <p class="muted">Angaben gemäß § 5 DDG</p>
     <div class="card">
-      <p>Caner Hayta<br>Biebricher Allee 185<br>65203 Wiesbaden<br>Deutschland</p>
-      <p>E-Mail: <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a><br>Telefon: <a href="tel:+4915292624021">+49 152 92624021</a></p>
+      <p>Betreiber- und Kontaktdaten stehen auf der <a href="https://chatecht.de/" rel="noopener noreferrer">Live-Website</a>.</p>
     </div>
 
     <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-    <p>Caner Hayta, Biebricher Allee 185, 65203 Wiesbaden, Deutschland</p>
+    <p>Betreiber- und Kontaktdaten stehen auf der <a href="https://chatecht.de/" rel="noopener noreferrer">Live-Website</a>.</p>
 
     <h3>Hinweis zur Verarbeitung</h3>
-    <p>Die Prüfung von Chat-Exporten und Nachrichten läuft vollständig lokal in deinem Browser. Eine technische Sicherheitsregel (Content Security Policy „connect-src 'none'“) verhindert, dass die Seite Daten sendet. Chat-Inhalte werden an keinen Server übertragen.</p>
+    <p>Die Prüfung von Chatexporten und Nachrichten läuft vollständig lokal in deinem Browser. Eine technische Sicherheitsregel (Content Security Policy „connect-src 'none'“) verhindert, dass die Seite Daten sendet. Chatinhalte werden an keinen Server übertragen.</p>
 
     <p><a href="../datenschutz/">Datenschutzerklärung</a></p>
   </section>
@@ -80,12 +87,11 @@
     <h2 id="en-imprint">Imprint</h2>
     <p class="muted">Information pursuant to § 5 DDG (German Digital Services Act)</p>
     <div class="card">
-      <p>Caner Hayta<br>Biebricher Allee 185<br>65203 Wiesbaden<br>Germany</p>
-      <p>Email: <a href="mailto:kontakt@chatecht.de">kontakt@chatecht.de</a><br>Phone: <a href="tel:+4915292624021">+49 152 92624021</a></p>
+      <p>Operator and contact details are available on the <a href="https://chatecht.de/" rel="noopener noreferrer">live website</a>.</p>
     </div>
 
     <h3>Responsible for content pursuant to § 18(2) MStV (German Interstate Media Treaty)</h3>
-    <p>Caner Hayta, Biebricher Allee 185, 65203 Wiesbaden, Germany</p>
+    <p>Operator and contact details are available on the <a href="https://chatecht.de/" rel="noopener noreferrer">live website</a>.</p>
 
     <h3>How your data is processed</h3>
     <p>Chat exports and messages are checked entirely locally in your browser. A technical security rule (Content Security Policy "connect-src 'none'") prevents the page from sending any data. No chat content is transmitted to any server.</p>
@@ -94,23 +100,26 @@
   </section>
 </main>
 <footer class="foot"><div class="in">
-  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheits-Tipps</a><a href="/faq/">FAQ</a><a href="/karte/">Familienkarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
-  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Family card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheitstipps</a><a href="/faq/">FAQ</a><a href="/karte/">Sicherheitskarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Safety card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
 </div></footer>
 <script>
   const buttons = document.querySelectorAll('.lang button');
   function setLang(lang) {
     document.body.className = lang;
     document.documentElement.lang = lang;
+    document.title = lang === 'de' ? 'Impressum | ChatEcht' : 'Imprint | ChatEcht';
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem('cg-lang', lang); } catch {}
   }
-  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  buttons.forEach(b => b.addEventListener('click', () => { if (/^#(de|en)\b/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); setLang(b.dataset.set); }));
   let saved = null; try { saved = localStorage.getItem('cg-lang'); } catch {}
   const wanted = location.hash.startsWith('#en') ? 'en'
     : location.hash.startsWith('#de') ? 'de'
-    : saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+    : saved || 'en';
   setLang(wanted);
+  // Offline: save the site on this device after the first visit to any page (same service worker as the start page).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
 </html>

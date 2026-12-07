@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WhatsApp gehackt? Sicherheits-Tipps – ChatEcht</title>
-<meta name="description" content="So schützt du dein Konto, erkennst Betrug im Namen von Freunden und Familie – per SMS, WhatsApp, Signal oder Telegram – und fragst sicher nach.">
+<title>WhatsApp gehackt? Sicherheitstipps | ChatEcht</title>
+<meta name="description" content="So schützt du dein Konto, erkennst Betrug im Namen von Freunden und Familie per SMS, WhatsApp, Signal oder Telegram und fragst sicher nach.">
 <link rel="canonical" href="https://chatecht.de/tipps/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ChatEcht">
 <meta property="og:url" content="https://chatecht.de/tipps/">
-<meta property="og:title" content="WhatsApp gehackt? Sicherheits-Tipps">
-<meta property="og:description" content="Eigenes Konto prüfen, Betrug im Namen von Freunden und Familie erkennen, sicher nachfragen – einfach erklärt.">
+<meta property="og:title" content="WhatsApp gehackt? Sicherheitstipps">
+<meta property="og:description" content="Eigenes Konto prüfen, Betrug im Namen von Freunden und Familie erkennen, sicher nachfragen: einfach erklärt.">
 <meta property="og:image" content="https://chatecht.de/og-image.png">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
@@ -22,11 +22,18 @@
 <!-- No external fonts, scripts or trackers. -->
 <style>
   /* Same ink-blue system as the home page. System fonts only. */
-  :root { color-scheme: light dark;
+  :root{ color-scheme: light dark;
+    --paper: #f4f7fa; --card: #ffffff; --ink: #10233a;
+    --mute: #4b5d6e; --line: #d8e1ea; --teal: #0b6b74; --on-teal: #ffffff;
+    --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+/* Older phones without light-dark() (iOS before 17.5): plain light colours above, dark colours here. */
+@supports not (color: light-dark(#000,#fff)) { @media (prefers-color-scheme: dark) { :root{--paper:#0c1520;--card:#132131;--ink:#e9f0f6;--mute:#a3b4c4;--line:#24384c;--teal:#5fd0c8;--on-teal:#05201f} } }
+@supports (color: light-dark(#000,#fff)) { :root{ color-scheme: light dark;
     --paper: light-dark(#f4f7fa,#0c1520); --card: light-dark(#ffffff,#132131); --ink: light-dark(#10233a,#e9f0f6);
     --mute: light-dark(#4b5d6e,#a3b4c4); --line: light-dark(#d8e1ea,#24384c); --teal: light-dark(#0b6b74,#5fd0c8); --on-teal: light-dark(#ffffff,#05201f);
     --h-bg: #10233a; --h-ink: #eef4f8; --h-mute: #aebfcf; --h-line: #2b4560; --h-teal: #6fd6cf;
-    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; }
+    --serif: Charter,"Bitstream Charter","New York",ui-serif,"Iowan Old Style",Cambria,Georgia,serif; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--teal); text-underline-offset: 3px; }
@@ -54,8 +61,8 @@
   .foot { border-top: 1px solid var(--line); margin-top: 8px; }
   .foot .in { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; }
   .foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; padding: 0; }
-  .foot a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
-  [data-lang] { display: none; }
+  .foot a { color: var(--ink); min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-lang], .foot nav[data-lang] { display: none; }
   body.de [data-lang="de"], body.en [data-lang="en"] { display: block; }
   body.de .foot [data-lang="de"], body.en .foot [data-lang="en"] { display: flex; }
   h1 { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; margin: .7em 0 .3em; }
@@ -84,91 +91,90 @@
 <header class="bar"><div class="in">
   <a class="home" href="/">← ChatEcht</a>
   <div class="lang" role="group" aria-label="Sprache / Language">
-    <button type="button" data-set="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-    <button type="button" data-set="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-set="de" aria-pressed="true" aria-label="DE, Deutsch">DE</button>
+    <button type="button" data-set="en" aria-pressed="false" aria-label="EN, English">EN</button>
   </div>
 </div></header>
 <main>
 
   <!-- ===================== DEUTSCH ===================== -->
   <section data-lang="de">
-    <h1>WhatsApp gehackt? Sicherheits-Tipps</h1>
-    <p class="lead">Schütze dein Konto und erkenne Betrüger, die sich als Freunde oder Familie ausgeben – per SMS oder Messenger.</p>
+    <h1>WhatsApp gehackt? Sicherheitstipps</h1>
+    <p class="lead">Schütze dein Konto und erkenne Betrüger, die sich als Freunde oder Familie ausgeben.</p>
 
     <h2>Dein eigenes Konto</h2>
     <details id="de-own-account" open>
-      <summary>Wie prüfe ich, ob jemand anderes mein WhatsApp nutzt?</summary>
+      <summary>Nutzt jemand anderes mein WhatsApp?</summary>
       <ul>
-        <li>Öffne WhatsApp → <strong>Einstellungen</strong> (iPhone) bzw. <strong>⋮</strong> (Android) → <strong>Verknüpfte Geräte</strong>.</li>
-        <li>Prüfe die aktiven Sitzungen und <strong>melde unbekannte Browser oder Geräte ab</strong>.</li>
+        <li>Öffne WhatsApp → <strong>Einstellungen</strong> (iPhone) oder <strong>⋮</strong> (Android) → <strong>Verknüpfte Geräte</strong>.</li>
+        <li>Melde jedes Gerät und jeden Browser ab, den du nicht kennst.</li>
       </ul>
     </details>
     <details id="de-warning-signs">
-      <summary>Welche Warnzeichen gibt es bei meinem eigenen Konto?</summary>
+      <summary>Warnzeichen bei meinem eigenen Konto</summary>
       <ul>
-        <li>Nachrichten oder Status, die du nicht selbst geschickt hast</li>
-        <li>Profil-Änderungen, die du nicht gemacht hast</li>
-        <li>Du wirst plötzlich abgemeldet (jemand hat deine Nummer auf einem anderen Handy registriert)</li>
-        <li>Du bekommst 6-stellige Bestätigungscodes, die du nicht angefordert hast</li>
+        <li>Nachrichten oder Status, die du nicht geschickt hast</li>
+        <li>Änderungen am Profil, die du nicht gemacht hast</li>
+        <li>Du wirst plötzlich abgemeldet</li>
+        <li>Bestätigungscodes, die du nicht angefordert hast</li>
       </ul>
     </details>
     <details id="de-protect">
       <summary>Wie schütze ich mein Konto?</summary>
       <ul>
-        <li>Aktiviere <strong>Einstellungen → Account → Verifizierung in zwei Schritten</strong>.</li>
-        <li><strong>Gib niemals einen 6-stelligen Code weiter</strong> – auch nicht an Freunde oder Familie.</li>
-        <li>Öffne keine „Stimm für mich ab“-Links und verknüpfe kein Gerät auf fremde Bitte.</li>
-        <li>Melde dich an geteilten Computern immer ab.</li>
+        <li>Schalte ein: <strong>Einstellungen → Account → Verifizierung in zwei Schritten</strong>.</li>
+        <li><strong>Gib nie einen Bestätigungscode weiter</strong>, auch nicht an Freunde oder Familie.</li>
+        <li>Öffne keine Links mit „Stimm für mich ab“.</li>
+        <li>Verknüpfe nie ein Gerät, nur weil jemand darum bittet.</li>
+        <li>Melde dich an fremden Computern immer ab.</li>
       </ul>
     </details>
 
     <details id="de-ghost-pairing">
       <summary>Was ist „Ghost Pairing“?</summary>
-      <p>Eine Masche, vor der das BSI im Januar 2026 gewarnt hat. Betrüger nutzen dabei die echte WhatsApp-Funktion „Verknüpfte Geräte“: Sie bringen dich dazu, ihren Browser als zusätzliches Gerät mit deinem Konto zu verbinden. Danach können sie deine Chats mitlesen und in deinem Namen schreiben – während WhatsApp bei dir ganz normal weiterläuft.</p>
+      <p>Eine Masche, vor der das BSI im Januar 2026 gewarnt hat. Betrüger bringen dich dazu, <strong>ihr Gerät mit deinem WhatsApp zu verbinden</strong>. Dann können sie deine Chats lesen und in deinem Namen schreiben. Dein WhatsApp läuft normal weiter, deshalb merkst du es nicht.</p>
       <ul>
-        <li>Oft kommt es von einem bekannten Kontakt, dessen Konto schon übernommen ist: „Ich hab ein Foto von dir gefunden!“ plus Link.</li>
-        <li>Die Seite dahinter verlangt deine Telefonnummer und zeigt einen <strong>8-stelligen Code</strong> oder einen QR-Code, den du in WhatsApp eingeben bzw. scannen sollst. Genau damit koppelst du das fremde Gerät.</li>
-        <li><strong>Prüfe regelmäßig Einstellungen → Verknüpfte Geräte</strong> und melde alles ab, was du nicht kennst.</li>
-        <li>Gib nie einen Kopplungs- oder Bestätigungscode ein, den du nicht selbst angefordert hast.</li>
-        <li>Schalte zusätzlich die <strong>Zwei-Schritt-Verifizierung</strong> ein (Einstellungen → Account). Sie schützt vor der Übernahme per SMS-Code; gegen Ghost Pairing hilft vor allem der Blick in die Geräteliste.</li>
+        <li>Oft kommt es von einem Freund, dessen Konto schon übernommen ist: „Ich hab ein Foto von dir gefunden!“ plus Link.</li>
+        <li>Der Link fragt nach deiner Nummer und zeigt einen achtstelligen Code oder einen QR Code. Wer ihn eingibt oder scannt, verbindet das fremde Gerät.</li>
+        <li>Prüfe regelmäßig <strong>Einstellungen → Verknüpfte Geräte</strong> und melde alles ab, was du nicht kennst.</li>
+        <li><strong>Gib nie einen Code ein, den du nicht selbst angefordert hast.</strong></li>
       </ul>
     </details>
 
     <h2>Freunde und Familie</h2>
     <details id="de-hijacked" open>
-      <summary>Woran erkenne ich, dass das Konto übernommen wurde?</summary>
+      <summary>Woran erkenne ich, dass das Konto eines Freundes übernommen wurde?</summary>
       <ul>
-        <li>Plötzlich andere Rechtschreibung, anderer Ton oder andere Emojis</li>
-        <li>Dringende Bitten um <strong>Geld, Gutscheinkarten, Überweisungen oder 6-stellige Codes</strong></li>
-        <li>Die Person weicht Anrufen, Sprachnachrichten oder Videoanrufen aus</li>
-        <li>Nachrichten zu ungewöhnlichen Uhrzeiten</li>
-        <li>Hinweis „Deine Sicherheitsnummer mit [Name] hat sich geändert“</li>
+        <li>Andere Rechtschreibung, anderer Ton, andere Emojis</li>
+        <li>Dringende Bitten um <strong>Geld</strong>, <strong>Gutscheinkarten</strong>, <strong>Überweisungen</strong> oder <strong>Codes</strong></li>
+        <li>Die Person weicht Anrufen, Sprachnachrichten und Videoanrufen aus</li>
+        <li>Nachrichten zu ungewöhnlichen Zeiten</li>
+        <li>Ein Hinweis, dass sich die Sicherheitsnummer geändert hat</li>
         <li>Plötzlich ein neues Profilbild</li>
       </ul>
     </details>
     <details id="de-new-number">
-      <summary>„Hallo Mama, das ist meine neue Nummer“ – was tun?</summary>
-      <p>Eine häufige Masche per SMS, WhatsApp, Signal oder Telegram: Jemand schreibt von einer unbekannten Nummer, gibt sich als Kind, Enkel oder Freund aus und bittet kurz darauf um Geld.</p>
+      <summary>„Hallo Mama, das ist meine neue Nummer“: Was tun?</summary>
+      <p>Eine häufige Masche per SMS, WhatsApp, Signal oder Telegram. Jemand schreibt von einer unbekannten Nummer, gibt sich als Kind, Enkel oder Freund aus und bittet bald um Geld.</p>
       <ul>
-        <li><strong>Speichere die neue Nummer nicht</strong> und antworte nicht auf die Bitte.</li>
-        <li><strong>Ruf die alte, bekannte Nummer an.</strong> Meist ist die echte Person sofort erreichbar.</li>
-        <li>Frag nach eurem <strong>Codewort</strong> oder etwas, das nur die echte Person weiß.</li>
-        <li>Überweise nichts und schicke keine Gutscheinkarten, solange du nicht mit der Person selbst gesprochen hast.</li>
+        <li><strong>Speichere die neue Nummer nicht.</strong></li>
+        <li><strong>Ruf die alte, bekannte Nummer an.</strong> Meist geht die echte Person sofort ran.</li>
+        <li>Frag nach eurem <strong>Codewort</strong> oder nach etwas, das nur die echte Person weiß.</li>
+        <li>Zahle nichts, bevor du mit der Person selbst gesprochen hast.</li>
       </ul>
     </details>
     <details id="de-verify">
-      <summary>Wie prüfe ich sicher, ob es wirklich die Person ist?</summary>
+      <summary>Wie prüfe ich, ob es wirklich die Person ist?</summary>
       <ul>
-        <li><strong>Ruf ganz normal an</strong> – unter der Nummer, die du schon kennst, nicht über den Messenger und nicht unter der Nummer aus der Nachricht.</li>
-        <li>Frag über einen <strong>anderen Weg</strong> nach, den du selbst wählst – nicht als Antwort auf die verdächtige Nachricht.</li>
-        <li>Stell eine <strong>persönliche Frage</strong>, die nur die echte Person kennt und die nie im Chat stand.</li>
-        <li>Bitte um eine <strong>kurze Sprachnachricht</strong> oder einen Videoanruf.</li>
-        <li>Tipp: Vereinbart mit Freunden und Familie ein <strong>Codewort</strong> – persönlich, nie per Nachricht.</li>
+        <li><strong>Ruf die Nummer an, die du schon kennst.</strong> Nicht die Nummer aus der Nachricht.</li>
+        <li>Stell eine Frage, die nur die echte Person beantworten kann.</li>
+        <li>Bitte um eine kurze <strong>Sprachnachricht</strong> oder einen <strong>Videoanruf</strong>.</li>
+        <li>Tipp: Vereinbart mit Freunden und Familie ein <strong>Codewort</strong>, persönlich und nie per Nachricht.</li>
       </ul>
     </details>
 
-    <p>Fragen zu ChatEcht selbst? <a class="more" href="/faq/">Zur FAQ</a></p>
-    <a class="cardlink" href="/karte/"><b>Familienkarte zum Ausdrucken</b><span>Fünf Regeln für Eltern und Großeltern, mit Platz für euer Codewort.</span></a>
+    <p>Fragen zu ChatEcht? <a class="more" href="/faq/">Zur FAQ</a></p>
+    <a class="cardlink" href="/karte/"><b>Sicherheitskarte zum Ausdrucken</b><span>Fünf Regeln für Freunde und Familie, mit Platz für euer Codewort.</span></a>
     <a class="cta" href="../">Jetzt einen Chat prüfen</a>
     <p class="muted" style="margin-top:18px">Geht es um Geld oder Codes: Ruf die Person immer unter ihrer bekannten Nummer an.</p>
   </section>
@@ -176,103 +182,103 @@
   <!-- ===================== ENGLISH ===================== -->
   <section data-lang="en">
     <h1>WhatsApp hacked? Safety tips</h1>
-    <p class="lead">Protect your account and spot scammers posing as friends or family – by SMS or messenger.</p>
+    <p class="lead">Protect your account and spot scammers who pretend to be friends or family.</p>
 
     <h2>Your own account</h2>
     <details id="en-own-account" open>
-      <summary>How do I check if someone else is using my WhatsApp?</summary>
+      <summary>Is someone else using my WhatsApp?</summary>
       <ul>
         <li>Open WhatsApp → <strong>Settings</strong> (iPhone) or <strong>⋮</strong> (Android) → <strong>Linked devices</strong>.</li>
-        <li>Review the active sessions and <strong>log out of any browser or device you don't recognize</strong>.</li>
+        <li>Log out any device or browser you don't know.</li>
       </ul>
     </details>
     <details id="en-warning-signs">
-      <summary>What are the warning signs on my own account?</summary>
+      <summary>Warning signs on my own account</summary>
       <ul>
         <li>Messages or statuses you didn't send</li>
         <li>Profile changes you didn't make</li>
-        <li>You're suddenly logged out (someone registered your number on another phone)</li>
-        <li>6-digit verification codes you didn't request</li>
+        <li>You are suddenly logged out</li>
+        <li>Login codes you didn't ask for</li>
       </ul>
     </details>
     <details id="en-protect">
       <summary>How do I protect my account?</summary>
       <ul>
-        <li>Turn on <strong>Settings → Account → Two-step verification</strong>.</li>
-        <li><strong>Never share a 6-digit code</strong> – not even with friends or family.</li>
-        <li>Don't open "vote for me" links and never link a device because someone asked you to.</li>
+        <li>Turn on <strong>Settings → Account → Two step verification</strong>.</li>
+        <li><strong>Never share a login code</strong>, not even with friends or family.</li>
+        <li>Don't open “vote for me” links.</li>
+        <li>Never link a device because someone asked you to.</li>
         <li>Always log out on shared computers.</li>
       </ul>
     </details>
 
     <details id="en-ghost-pairing">
-      <summary>What is "ghost pairing"?</summary>
-      <p>A scam Germany's federal cyber-security agency (BSI) warned about in January 2026. Scammers abuse WhatsApp's real "Linked devices" feature: they get you to connect their browser to your account as an extra device. From then on they can read your chats and write as you, while WhatsApp keeps working normally on your phone.</p>
+      <summary>What is “ghost pairing”?</summary>
+      <p>A scam that Germany's cyber security agency (BSI) warned about in January 2026. Scammers get you to <strong>connect their device to your WhatsApp</strong>. Then they can read your chats and write as you. Your WhatsApp keeps working as normal, so you don't notice.</p>
       <ul>
-        <li>It often comes from a contact you know whose account is already taken over: "I just found your photo!" plus a link.</li>
-        <li>The page behind it asks for your phone number and shows an <strong>8-digit code</strong> or a QR code to enter or scan in WhatsApp. That is exactly what links the stranger's device.</li>
-        <li><strong>Check Settings → Linked devices regularly</strong> and log out anything you don't recognise.</li>
-        <li>Never enter a pairing or verification code you didn't request yourself.</li>
-        <li>Also turn on <strong>two-step verification</strong> (Settings → Account). It protects against takeover via SMS code; against ghost pairing, checking the device list is what helps most.</li>
+        <li>It often starts with a message from a friend whose account was already taken over: “I found a photo of you!” plus a link.</li>
+        <li>The link asks for your phone number and shows a code with 8 digits or a QR code. Entering or scanning it connects the stranger's device.</li>
+        <li>Check <strong>Settings → Linked devices</strong> regularly and log out anything you don't know.</li>
+        <li><strong>Never enter a code you didn't ask for yourself.</strong></li>
       </ul>
     </details>
 
     <h2>Friends and family</h2>
     <details id="en-hijacked" open>
-      <summary>How can I tell the account was hijacked?</summary>
+      <summary>How can I tell a friend's account was taken over?</summary>
       <ul>
-        <li>Sudden changes in spelling, tone or emoji habits</li>
-        <li>Urgent requests for <strong>money, gift cards, bank transfers or 6-digit codes</strong></li>
-        <li>They avoid phone calls, voice notes or video calls</li>
-        <li>Messages at unusual hours</li>
-        <li>A "Your security code with [Name] changed" notice</li>
+        <li>Different spelling, tone or emoji</li>
+        <li>Urgent requests for <strong>money</strong>, <strong>gift cards</strong>, <strong>transfers</strong> or <strong>codes</strong></li>
+        <li>They avoid calls, voice notes and video calls</li>
+        <li>Messages at unusual times</li>
+        <li>A notice that their security code changed</li>
         <li>A sudden new profile photo</li>
       </ul>
     </details>
     <details id="en-new-number">
-      <summary>"Hi Mum, this is my new number" – what to do?</summary>
-      <p>A common scam by SMS, WhatsApp, Signal or Telegram: someone writes from an unknown number, claims to be your child, grandchild or friend, and soon asks for money.</p>
+      <summary>“Hi Mum, this is my new number”: what to do?</summary>
+      <p>A common scam by SMS, WhatsApp, Signal or Telegram. Someone writes from an unknown number, pretends to be your child, grandchild or friend, and soon asks for money.</p>
       <ul>
-        <li><strong>Don't save the new number</strong> and don't act on the request.</li>
-        <li><strong>Call the old number you already know.</strong> The real person can usually be reached right away.</li>
-        <li>Ask for your <strong>code word</strong> or something only the real person knows.</li>
-        <li>Don't transfer money or send gift cards until you have spoken to the person themselves.</li>
+        <li><strong>Don't save the new number.</strong></li>
+        <li><strong>Call the old number you already know.</strong> The real person usually answers.</li>
+        <li>Ask for your <strong>code word</strong>, or something only the real person knows.</li>
+        <li>Don't pay anything until you have spoken to the person.</li>
       </ul>
     </details>
     <details id="en-verify">
-      <summary>How do I safely check it's really them?</summary>
+      <summary>How do I check it's really them?</summary>
       <ul>
-        <li><strong>Call them normally</strong> – on the number you already know, not via the messenger and not on the number from the message.</li>
-        <li>Ask through <strong>another channel</strong> you choose yourself – not by replying to the suspicious message.</li>
-        <li>Ask a <strong>personal question</strong> only the real person knows and that was never in the chat.</li>
-        <li>Ask for a <strong>short voice note</strong> or a video call.</li>
-        <li>Tip: agree on a <strong>code word</strong> with friends and family – in person, never by message.</li>
+        <li><strong>Call the number you already know.</strong> Not the number from the message.</li>
+        <li>Ask a question only the real person can answer.</li>
+        <li>Ask for a short <strong>voice note</strong> or a <strong>video call</strong>.</li>
+        <li>Tip: agree on a <strong>code word</strong> with friends and family, in person, never by message.</li>
       </ul>
     </details>
 
-    <p>Questions about ChatEcht itself? <a class="more" href="/faq/#en">See the FAQ</a></p>
-    <a class="cardlink" href="/karte/#en"><b>Printable family card</b><span>Five rules for parents and grandparents, with space for your code word.</span></a>
+    <p>Questions about ChatEcht? <a class="more" href="/faq/#en">See the FAQ</a></p>
+    <a class="cardlink" href="/karte/#en"><b>Printable safety card</b><span>Five rules for friends and family, with space for your code word.</span></a>
     <a class="cta" href="../">Check a chat now</a>
     <p class="muted" style="margin-top:18px">If money or codes are involved: always call the person on the number you already know.</p>
   </section>
 
 </main>
 <footer class="foot"><div class="in">
-  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheits-Tipps</a><a href="/faq/">FAQ</a><a href="/karte/">Familienkarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
-  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Family card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
+  <nav data-lang="de" aria-label="Weitere Seiten"><a href="/">Startseite</a><a href="/tipps/">Sicherheitstipps</a><a href="/faq/">FAQ</a><a href="/karte/">Sicherheitskarte</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  <nav data-lang="en" aria-label="More pages"><a href="/">Home</a><a href="/tipps/#en">Safety tips</a><a href="/faq/#en">FAQ</a><a href="/karte/#en">Safety card</a><a href="/impressum/#en-imprint">Imprint</a><a href="/datenschutz/#en-privacy">Privacy</a></nav>
 </div></footer>
 <script>
   const buttons = document.querySelectorAll('.lang button');
   function setLang(lang) {
     document.body.className = lang;
     document.documentElement.lang = lang;
+    document.title = lang === 'de' ? 'WhatsApp gehackt? Sicherheitstipps | ChatEcht' : 'WhatsApp hacked? Safety tips | ChatEcht';
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     try { localStorage.setItem('cg-lang', lang); } catch {}
   }
-  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  buttons.forEach(b => b.addEventListener('click', () => { if (/^#(de|en)\b/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); setLang(b.dataset.set); }));
   let saved = null; try { saved = localStorage.getItem('cg-lang'); } catch {}
   const hl = location.hash === '#en' ? 'en' : location.hash === '#de' ? 'de' : null;
-  setLang(hl || saved || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'));
+  setLang(hl || saved || 'en');
   // Deep links from the checker, e.g. /tipps/#en-ghost-pairing: switch language, open that answer, scroll to it.
   function openHash() {
     const id = decodeURIComponent(location.hash.slice(1)), m = /^(de|en)-/.exec(id), d = id && document.getElementById(id);
@@ -280,6 +286,8 @@
     setLang(m[1]); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true });
   }
   openHash(); window.addEventListener('hashchange', openHash);
+  // Offline: save the site on this device after the first visit to any page (same service worker as the start page).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
 </html>
